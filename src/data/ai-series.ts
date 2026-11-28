@@ -12,6 +12,8 @@ export interface SeriesStep {
 export interface SeriesLevel {
   name: string;
   summary: string;
+  // The situation a reader recognizes, so they know which level is theirs.
+  startIf: string;
   steps: SeriesStep[];
 }
 
@@ -28,6 +30,7 @@ export const seriesLevels: SeriesLevel[] = [
   {
     name: 'You and the agent',
     summary: 'Habits one engineer can start tomorrow, with no team buy-in.',
+    startIf: 'Your engineers already use agents, but each in their own way, and the results are uneven.',
     steps: [
       {
         title: 'Set up an agent for iOS: tool, Xcode, simulator and MCP',
@@ -67,11 +70,16 @@ export const seriesLevels: SeriesLevel[] = [
   {
     name: 'Guardrails',
     summary: 'Catch mistakes with tools before a human has to.',
+    startIf: 'Review is the bottleneck, and the same comments keep coming back on AI-written code.',
     steps: [
       {
         title: 'The guardrails pyramid',
         slug: 'ai-guardrails-pyramid',
         blurb: 'Compiler, formatter, linter, Danger and hooks: push every rule as low as it will go.',
+      },
+      {
+        title: 'Not every PR needs a human: route review by risk',
+        blurb: 'Low-risk changes get an AI review, risky ones get people, and rules in the repo decide which is which.',
       },
       {
         title: 'Evals are not scary: ask the AI to test your skill',
@@ -91,6 +99,7 @@ export const seriesLevels: SeriesLevel[] = [
   {
     name: 'The team flow',
     summary: 'How testing, bugs and other teams fit around agents.',
+    startIf: 'Agents made coding faster, but testing, bugs and other teams still set the pace.',
     steps: [
       {
         title: 'Invisible QA: testing as a side effect',
@@ -119,6 +128,7 @@ export const seriesLevels: SeriesLevel[] = [
   {
     name: 'The platform',
     summary: 'Owning AI like CI: background agents, workflow, measurement and cost.',
+    startIf: 'AI works in pockets, and nobody owns it, measures it or watches what it costs.',
     steps: [
       {
         title: 'Migrate your codebase automatically, 1% a day',

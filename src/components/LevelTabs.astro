@@ -54,6 +54,7 @@ const posts = new Map((await getCollection('posts')).map((p) => [p.id, p]));
               <h3 class="lt__panel-title" id={`lt-title-${level.number}`}><span class="level__no">{level.number}</span>{level.name}</h3>
               <p class="lt__for">{level.audience}</p>
               <p class="lt__summary">{level.summary}</p>
+              <p class="start-if"><span class="start-if__label">Start here if</span> {level.startIf}</p>
               <ul class="lt__posts">
                 {level.steps.filter((s) => s.live && s.slug).map((step) => {
                   const post = posts.get(step.slug!);

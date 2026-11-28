@@ -2,12 +2,13 @@
 title: "Green is not proof: how I make an AI agent prove its own tests"
 date: 2026-11-19
 tags: ["AI", "testing", "iOS", "process"]
-description: "An agent can write a hundred passing tests in an afternoon. The hard part is knowing which of them would ever fail. Here are the controls that let the agent test first and you test last: a spec the tests must point to, tests that must fail first, and reports that say what was not checked."
+description: "An agent can write a hundred passing tests in an afternoon. Here are the controls that show which of them would ever fail: specs, fail-first tests and honest reports."
 tldr:
   - "An agent writes tests faster than anyone can check them, and a green suite says nothing about which tests would ever fail."
   - "Four controls: a spec every test points to, tests that must fail first, a review of the suite itself, and reports that list what was not checked."
   - "Every feature ends with a video of it working, so you watch what the agent tested instead of trusting a green checkmark."
   - "The agent tests first, you test last, starting from its \"not checked\" list. Same flow solo and at work."
+  - "If you lead a team: make \"not checked\" a required section of every PR description."
 ---
 
 A test that cannot fail is worse than no test. It tells you a bug is covered when it is not.
@@ -20,7 +21,7 @@ It is not a UI test problem. A unit test whose mock returns exactly what the ass
 
 That is the real problem with AI-written tests. Getting an agent to write tests is easy. It will write a hundred of them in an afternoon, and they will all pass. The hard part is knowing which of them would ever fail.
 
-The examples in this post come from my side project, a small iOS app where an agent writes most of the code and most of the tests, and where I can show real numbers from four days of work on one release. But the flow is not a solo trick. It is how I would want any developer on a team to work: **the agent tests first, and you pick up the phone only after it has finished.**
+The examples in this post come from my side project, Unavoid, a small iOS app where an agent writes most of the code and most of the tests, and where I can show real numbers from four days of work on one release. But the flow is not a solo trick. It is how I would want any developer on a team to work: **the agent tests first, and you pick up the phone only after it has finished.**
 
 This post is about the controls that make that order safe, so that "the agent tested it" actually means something.
 

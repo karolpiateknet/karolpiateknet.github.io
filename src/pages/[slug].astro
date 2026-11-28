@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { allSteps, seriesPath, seriesTitle } from '../data/ai-series';
 import SeriesCells from '../components/SeriesCells.astro';
 import Invite from '../components/Invite.astro';
+import AskAI from '../components/AskAI.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -89,6 +90,7 @@ const inline = (text: string) =>
       </aside>
     )}
 
+    {!post.data.redirectTo && <AskAI slug={post.id} />}
     <div class="post-content">
       <Content />
     </div>

@@ -3,6 +3,11 @@ title: "Migrate your codebase automatically with AI, 1% a day"
 date: 2026-06-23
 tags: ["AI", "development", "process"]
 description: "Big migrations never finish. Here is how to turn the AI tooling every engineer already uses into a daily agent that pays down technical debt, 1% at a time."
+tldr:
+  - "Migration tickets lose to features every sprint, and big-bang PRs get approved, not reviewed."
+  - "Keep a bucket of small, mechanical tasks, and let every engineer's agent drain one a day as a draft PR, after the team logs off."
+  - "A cleaner codebase also makes every agent better, because it has fewer patterns to guess between."
+  - "If you lead a team: name one staff engineer to curate the bucket, and ask everyone to review one small PR a day."
 ---
 
 Every codebase carries debt. A deprecated component nobody replaced. An old string API that lives next to the new one. A test framework half-migrated two years ago. None of it is urgent. All of it slows you down a little, every day.
@@ -293,6 +298,8 @@ Most "let's clean up the codebase" initiatives die. This one doesn't, and the re
 - **It costs about five minutes a day.** Checking one small, green PR over coffee is the entire daily commitment. That is a far better deal than carrying a migration ticket for a quarter, and it compounds into a transformed codebase by the end of the year.
 
 Simplicity is what makes it real. The moment a migration needs judgment, it stops being improver work and goes back to a human. You are not trying to automate the hard 20%. You are automating the boring 80% that nobody ever gets to.
+
+When a campaign is done, lock it in. A lint rule that bans the old pattern stops new code from bringing it back, otherwise the migration is a treadmill. That is the [guardrails pyramid](/ai-guardrails-pyramid) doing its job.
 
 # 🛠️ Set it up
 

@@ -19,6 +19,7 @@ const { levels } = await getSeriesStatus();
       <p class="level__for">{level.audience}</p>
       {!liveOnly && <p class="level__count">{level.liveCount} of {level.steps.length} steps live</p>}
       {!liveOnly && <p class="level__summary">{level.summary}</p>}
+      {!liveOnly && <p class="start-if"><span class="start-if__label">Start here if</span> {level.startIf}</p>}
       <ol class="steps">
         {level.steps.filter((step) => !liveOnly || step.live).map((step) => (
           <li class={`step${step.live ? '' : ' step--soon'}`}>

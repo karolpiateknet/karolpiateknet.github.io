@@ -1,0 +1,67 @@
+---
+// "Short on time?" strip at the top of a post: open the post in Claude or
+// ChatGPT with a ready prompt, or copy it as Markdown for a coding agent.
+// The prompt links use each product's public ?q= parameter; the copy button
+// fetches /<slug>.md (see src/pages/[slug].md.ts).
+import ExternalIcon from './ExternalIcon.astro';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const site = Astro.site ?? new URL('https://swiftyfriday.com');
+const postUrl = new URL(`/${slug}`, site).toString();
+const prompt = `Read ${postUrl} and help me apply it to my team. First ask me two or three short questions about my team and setup. Then tell me which steps from the article to do first, which to skip for now, and why.`;
+const claude = `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
+const chatgpt = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+---
+<section class="ask-ai" aria-labelledby="ask-ai-title">
+  <p class="ask-ai__title" id="ask-ai-title">Short on time? Talk it through with AI.</p>
+  <div class="ask-ai__actions">
+    <a class="ask-ai__btn" href={claude} target="_blank" rel="noopener">Discuss with Claude <ExternalIcon /></a>
+    <a class="ask-ai__btn" href={chatgpt} target="_blank" rel="noopener">Discuss with ChatGPT <ExternalIcon /></a>
+    <button class="ask-ai__btn" type="button" data-copy-md={`/${slug}.md`}>
+      <span data-label>Copy for your agent</span>
+    </button>
+    <span class="visually-hidden" aria-live="polite" data-status></span>
+  </div>
+</section>
+
+<script>
+  // Copy the post as Markdown. ClipboardItem with a promise keeps Safari's
+  // user-gesture rule happy while the file loads; writeText is the fallback.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-md]').forEach((button) => {
+    const label = button.querySelector<HTMLElement>('[data-label]')!;
+    const status = button.parentElement!.querySelector<HTMLElement>('[data-status]')!;
+    const original = label.textContent;
+    let timer = 0;
+    const say = (text: string) => {
+      label.textContent = text;
+      status.textContent = text;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { label.textContent = original; }, 2000);
+    };
+    button.addEventListener('click', async () => {
+      const url = button.dataset.copyMd!;
+      const text = () => fetch(url).then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.text();
+      });
+      try {
+        if (window.ClipboardItem && navigator.clipboard?.write) {
+          const blob = text().then((t) => new Blob([t], { type: 'text/plain' }));
+          await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+        } else {
+          await navigator.clipboard.writeText(await text());
+        }
+        button.dataset.state = 'done';
+        say('Copied as Markdown');
+      } catch {
+        button.dataset.state = '';
+        say('Copy failed, open the .md link');
+        window.open(url, '_blank', 'noopener');
+      }
+    });
+  });
+</script>

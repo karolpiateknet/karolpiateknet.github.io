@@ -2,7 +2,12 @@
 title: "Every review comment you repeat is a bug in your guardrails"
 date: 2026-07-01
 tags: ["AI", "development", "process"]
-description: "You and the AI bot flag the same things every week. Here is a weekly agent that mines those review comments and proposes the rule, linter, or skill that ends each one for good."
+description: "You and the AI bot flag the same things every week. A weekly agent mines those review comments and proposes the rule that ends each one for good."
+tldr:
+  - "A review comment you leave every week is not feedback on one PR. It is a bug in your guardrails."
+  - "Once a week, an agent mines human and AI review comments, groups the recurring ones and proposes the strongest fix for each: a type, a lint rule, a Danger check or a skill."
+  - "The agent proposes, you decide, and review load goes down a little every week."
+  - "If you lead a team: schedule the weekly run and give someone an hour a week to act on its report."
 ---
 
 You are reviewing a pull request, and you leave a comment. Then you realize you have left it before. Last week, on a different PR, for a different person. Two comments down, the AI reviewer left its own version of the same note. Next week, all of it happens again.
@@ -23,7 +28,7 @@ The advice is old: when you keep correcting the same thing in review, turn it in
 
 # 🚧 Every recurring comment is a bug in your guardrails
 
-Plenty of layers are supposed to catch a mistake before it reaches you: the compiler, the formatter, the linter, the dead-code and CI checks, and now the skills your AI agents load before they write anything. Call them your guardrails. If a comment recurs, none of them caught it. The mistake walked through every layer and only stopped because a person happened to notice, which means it is not feedback on the pull request. It is a bug report against your guardrails.
+Plenty of layers are supposed to catch a mistake before it reaches you: the compiler, the formatter, the linter, the dead-code and CI checks, and now the skills your AI agents load before they write anything. Call them your guardrails; I describe them as [a pyramid](/ai-guardrails-pyramid) in a separate post. If a comment recurs, none of them caught it. The mistake walked through every layer and only stopped because a person happened to notice, which means it is not feedback on the pull request. It is a bug report against your guardrails.
 
 So fix the guardrail, not the PR. Fix the PR and you spend two minutes cleaning one instance, then two more next week. Fix the guardrail and you spend an hour making that instance, and every future one, impossible. One is linear, the other compounds, and the whole game is moving your effort from the first to the second.
 
@@ -77,7 +82,7 @@ Two streams feed the report, and they are not weighted the same.
 
 # 🪜 The enforceability ladder
 
-For each theme that survives, the agent's job is not to propose a fix. It is to propose the strongest fix: the highest rung on this ladder that can actually catch this class of mistake.
+For each theme that survives, the agent's job is not to propose a fix. It is to propose the strongest fix: the highest rung on this ladder that can actually catch this class of mistake. The ladder is the [guardrails pyramid](/ai-guardrails-pyramid) seen from the review side: the strongest rung is the lowest layer.
 
 - **Compiler or type system.** The strongest possible, because the mistake will not compile. An exhaustive switch, a non-optional type, tighter access control. Nobody has to remember anything, since the build refuses.
 - **Formatter.** Purely mechanical layout, corrected automatically before a commit ever lands: import order, spacing, a redundant `self`. The kind of thing no human should ever type into a review box.

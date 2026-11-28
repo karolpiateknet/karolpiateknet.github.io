@@ -2,12 +2,13 @@
 title: "Invisible QA: an AI SDLC where testing happens as a side effect"
 date: 2026-11-25
 tags: ["AI", "testing", "iOS", "process"]
-description: "Nobody wants more testing steps. Here is an AI development flow where every step a developer already takes with an agent leaves a test artifact behind, and about 40% of manual regression work moves to the agent."
+description: "An AI development flow where every step a developer already takes leaves a test artifact behind, and about 40% of manual regression work moves to the agent."
 tldr:
   - "Nobody gets a new testing duty: every step a developer already takes with an agent leaves a test artifact behind."
   - "Every PR gets `/verify` with a recording and an honest \"not tested\" list, and regression cases live in the repo next to the code."
   - "QA runs one skill that tests the release, finds gaps, reviews the code and opens fix PRs for the author."
   - "About 40% of manual regression work moved to the agent."
+  - "If you lead a team: start with `/verify` comments on every PR, then fund the test-account endpoints."
 ---
 
 A few days before the release, QA gets a release branch with dozens of merged pull requests and one question: what actually changed? The developer says they "checked it". On which account? Which screens? Nobody knows. The regression checklist is from last quarter, half of it describes screens that no longer exist, and the UI test suite has six tests because writing a seventh means building the whole setup from scratch.
@@ -108,7 +109,7 @@ struct CartRobot {
 }
 ```
 
-What enforces it is boring on purpose: the agent's development skill describes the flow, "a new screen ships with its robot and identifiers" is one of its steps, and `CLAUDE.md` points to the skill. The identifiers should not depend on the agent remembering either, and out of the box no linter checks them. It takes a custom rule: a SwiftLint regex rule or a small script in CI that flags a `Button`, `TextField` or tappable cell in a screen file with no `.accessibilityIdentifier`. A regex will never be perfect, so the AI reviewer checks the same thing on every PR and catches what the rule misses. That is the difference between a guideline and a guardrail ([more on that ladder here](/mine-review-comments-with-ai)).
+What enforces it is boring on purpose: the agent's development skill describes the flow, "a new screen ships with its robot and identifiers" is one of its steps, and `CLAUDE.md` points to the skill. The identifiers should not depend on the agent remembering either, and out of the box no linter checks them. It takes a custom rule: a SwiftLint regex rule or a small script in CI that flags a `Button`, `TextField` or tappable cell in a screen file with no `.accessibilityIdentifier`. A regex will never be perfect, so the AI reviewer checks the same thing on every PR and catches what the rule misses. That is the difference between a guideline and a guardrail ([more on the guardrails pyramid here](/ai-guardrails-pyramid)).
 
 Layout is a different job. How the screen looks on a small and a large device is covered by **snapshot tests**, which are fast and stable. UI tests and robots are for flows: tapping through screens, checking that the right thing happens. Keeping those two apart keeps the UI test suite small.
 
@@ -122,7 +123,7 @@ What it does:
 
 1. Builds the app and launches it on the iOS simulator.
 2. Creates a clean account through the test-account endpoints, if the change needs one.
-3. Drives the simulator itself, through the flows the change touches, and records the screen. Claude Code can control the iOS simulator directly: tap, swipe, type, screenshot.
+3. Drives the simulator itself, through the flows the change touches, and records the screen. With a simulator tool or MCP server connected, Claude Code can control the iOS simulator: tap, swipe, type, screenshot. Without one it can build and run tests, but not drive the app.
 4. Reads the app logs for errors and warnings.
 5. Writes down what it tested, what it could not test, and why.
 
@@ -316,5 +317,5 @@ You do not need all of it on day one. In order, from cheapest to most work:
 
 <div class="banner">
   <p class="banner__big">The best testing process is the one nobody notices.</p>
-  <p class="banner__sub">Agents write more of the code every month. If testing stays a manual phase at the end, it becomes the bottleneck. Wire it into the steps that already happen, and testing scales with the agents instead of against them. Trying this in your team? I would love to hear how it goes, <a href="https://www.linkedin.com/in/karolpiatek/">find me on LinkedIn</a>.</p>
+  <p class="banner__sub">Agents write more of the code every month. If testing stays a manual phase at the end, it becomes the bottleneck. Wire it into the steps that already happen, and testing scales with the agents instead of against them. Bringing this into your team and want to talk through where to start? <a href="https://www.linkedin.com/in/karolpiatek/">Message me on LinkedIn</a>.</p>
 </div>

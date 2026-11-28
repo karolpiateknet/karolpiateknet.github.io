@@ -13,6 +13,7 @@ export interface LevelStatus {
   number: number;
   name: string;
   summary: string;
+  startIf: string;
   audience: string;
   steps: StepStatus[];
   liveCount: number;
@@ -28,6 +29,7 @@ export async function getSeriesStatus() {
       number: index + 1,
       name: level.name,
       summary: level.summary,
+      startIf: level.startIf,
       audience: levelAudience[index] ?? '',
       steps,
       liveCount: steps.filter((s) => s.live).length,
