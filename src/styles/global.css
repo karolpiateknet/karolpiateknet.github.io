@@ -803,6 +803,10 @@ main:has(.slide) { padding-bottom: 0; }
 @media (min-width: 861px) and (min-height: 600px) {
   html:has(.slide) { scroll-snap-type: y mandatory; }
   html:has(.slide) .site-header { scroll-snap-align: start; }
+  /* The page's end is a snap stop too: when the last slide plus the footer is
+     taller than the window, Safari otherwise never scrolls past the last
+     slide's top and the footer stays cut off. */
+  html:has(.slide) .site-footer { scroll-snap-align: end; }
   .slide {
     min-height: 100svh;
     display: flex;
