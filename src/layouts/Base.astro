@@ -15,7 +15,9 @@ const { title, description, ogImage, wide = false, redirectTo } = Astro.props;
 const fullTitle = title === 'Karol Piątek' ? `${title} - Swifty Friday` : `${title} - Karol Piątek`;
 const desc = description ?? 'Karol Piątek on making AI useful in engineering teams: guardrails, workflow and an AI SDLC, measured on a real team.';
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : undefined;
+// Every page needs an og:image, or LinkedIn and others show a link with no
+// preview. Cards are rendered by scripts/og/render.sh (1200x630).
+const ogImageUrl = new URL(ogImage ?? '/assets/images/og/default.png', Astro.site).toString();
 
 // Cloudflare Web Analytics: cookieless, so no consent banner is needed.
 // Paste the site token from Cloudflare dashboard > Analytics & Logs > Web Analytics.
@@ -34,7 +36,12 @@ const cloudflareAnalyticsToken = 'bd00af875b694171b55ddcc448196800';
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta property="og:site_name" content="Swifty Friday" />
+    <meta property="og:image" content={ogImageUrl} />
+    {!ogImage && <meta property="og:image:width" content="1200" />}
+    {!ogImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
     {redirectTo && <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />}
     {redirectTo && <link rel="canonical" href={redirectTo} />}
     <link rel="alternate" type="application/rss+xml" title="Swifty Friday" href="/rss.xml" />
