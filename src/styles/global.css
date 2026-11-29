@@ -398,13 +398,14 @@ th { font-weight: 700; border-bottom: 2px solid var(--rule); }
 .cells {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--cell-gap);
+  /* The wider gap between level groups is a column gap, not a margin, so a
+     group that wraps onto a new line starts flush left. */
+  gap: var(--cell-gap) calc(var(--cell) * 0.6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .cells__group { display: flex; gap: var(--cell-gap); }
-.cells__group + .cells__group { margin-left: calc(var(--cell) * 0.6); }
 .cell {
   display: block;
   width: var(--cell);
@@ -1156,3 +1157,21 @@ main > article.post { max-width: none; }
 .start-if { margin: 0 0 var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--rule-soft); font-size: 0.95rem; color: var(--ink); max-width: var(--measure); }
 .start-if__label { display: block; margin-bottom: var(--space-1); font-size: 0.8rem; font-weight: 800; font-stretch: 112%; color: var(--blue); }
 .lt .start-if { margin-top: calc(var(--space-3) * -1); margin-bottom: var(--space-5); }
+
+/* Level title on the stacked (phone) layout links to that level on the
+   full plan, where all its steps are listed. */
+.lt__panel-link { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); background-image: none; padding-bottom: 0; }
+.lt__panel-link svg { width: 0.8em; height: 0.8em; flex: none; transition: transform 0.2s var(--ease-out); }
+.lt__panel-link:hover { color: var(--blue); }
+.lt__panel-link:hover svg { transform: translateX(3px); }
+.level__name { scroll-margin-top: var(--space-5); }
+
+/* Articles on large screens: the page grows so code, diagrams and tables
+   get more room. Running text keeps its own reading width (--read), so
+   lines do not get longer. Header and footer widen with it, so their edges
+   still line up with the article. */
+@media (min-width: 1600px) {
+  body:has(article.post--rail) { --page: 88rem; }
+  /* A slightly narrower rail leaves the article column more room. */
+  .post--rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr); }
+}

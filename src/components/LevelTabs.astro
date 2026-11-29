@@ -51,7 +51,7 @@ const posts = new Map((await getCollection('posts')).map((p) => [p.id, p]));
         <div class="lt__panels">
           {levels.map((level) => (
             <section class="lt__panel" id={`lt-panel-${level.number}`} aria-labelledby={`lt-title-${level.number}`}>
-              <h3 class="lt__panel-title" id={`lt-title-${level.number}`}><span class="level__no">{level.number}</span>{level.name}</h3>
+              <h3 class="lt__panel-title" id={`lt-title-${level.number}`}><span class="level__no">{level.number}</span><a class="lt__panel-link" href={`${planHref}#level-${level.number}`}>{level.name} <ArrowIcon /></a></h3>
               <p class="lt__for">{level.audience}</p>
               <p class="lt__summary">{level.summary}</p>
               <p class="start-if"><span class="start-if__label">Start here if</span> {level.startIf}</p>
