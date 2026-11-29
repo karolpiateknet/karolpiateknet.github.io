@@ -4,8 +4,7 @@ date: 2026-11-25
 tags: ["AI", "testing", "iOS", "process"]
 description: "An AI development flow where every step a developer already takes leaves a test artifact behind, and about 40% of manual regression work moves to the agent."
 tldr:
-  - "Nobody gets a new testing duty: every step a developer already takes with an agent leaves a test artifact behind."
-  - "Every PR gets `/verify` with a recording and an honest \"not tested\" list, and regression cases live in the repo next to the code."
+  - "Nobody gets a new testing duty: every PR gets `/verify` with a recording and an honest \"not tested\" list, and regression cases live in the repo next to the code."
   - "QA runs one skill that tests the release, finds gaps, reviews the code and opens fix PRs for the author."
   - "About 40% of manual regression work moved to the agent."
   - "If you lead a team: start with `/verify` comments on every PR, then fund the test-account endpoints."

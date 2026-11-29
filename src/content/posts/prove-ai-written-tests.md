@@ -6,8 +6,7 @@ description: "An agent can write a hundred passing tests in an afternoon. Here a
 tldr:
   - "An agent writes tests faster than anyone can check them, and a green suite says nothing about which tests would ever fail."
   - "Four controls: a spec every test points to, tests that must fail first, a review of the suite itself, and reports that list what was not checked."
-  - "Every feature ends with a video of it working, so you watch what the agent tested instead of trusting a green checkmark."
-  - "The agent tests first, you test last, starting from its \"not checked\" list. Same flow solo and at work."
+  - "Every feature ends with a video of it working, and you test last, starting from the agent's \"not checked\" list instead of trusting a green checkmark."
   - "If you lead a team: make \"not checked\" a required section of every PR description."
 ---
 

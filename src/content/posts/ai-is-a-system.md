@@ -6,8 +6,7 @@ description: "Teams add an AI tool and a few skills, then see a small bump. The 
 tldr:
   - "One skill, one AI reviewer or one agent alone gives a small, flat gain."
   - "Instructions, workflow, guardrails, testing, review, review mining and background refactoring each feed the next, and the gains compound."
-  - "It pays off when you run many tasks at once and overnight, not when you watch one agent for four hours."
-  - "The first weeks feel like overhead, and somebody has to own the system like CI."
+  - "It pays off when you run many tasks at once and overnight, not when you watch one agent for four hours. The first weeks feel like overhead, and somebody has to own it like CI."
   - "If you lead a team: before adding another tool, check which of these pieces you built in isolation."
 ---
 
