@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import SeriesCells from '../components/SeriesCells.astro';
 import SeriesMap from '../components/SeriesMap.astro';
 import Invite from '../components/Invite.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
@@ -13,13 +12,12 @@ const { start, liveCount, totalCount } = await getSeriesStatus();
   title={`${seriesTitle}: a step-by-step path`}
   description="How an engineering team goes from a few people trying AI to a system that compounds: from one engineer and an agent, through guardrails and team flow, to owning AI like a platform."
 >
-  <section class="page-head" aria-labelledby="series-title">
-    <h1 id="series-title">{seriesTitle}, step by step</h1>
+  <section class="page-head page-head--split" aria-labelledby="series-title">
     <p class="page-head__status">{liveCount} of {totalCount} steps published · a new one every few weeks</p>
+    <h1 id="series-title">{seriesTitle}, step by step</h1>
     <p class="page-head__lede">
       The path a team actually walks with AI agents, from the habits one engineer can start tomorrow to owning AI like CI. Each step builds on the one before it, and each one comes from running it on a real team.
     </p>
-    <div class="series-strip"><SeriesCells /></div>
     {start.live && <a class="action" href={`/${start.slug}`}>Start here: {start.title} <ArrowIcon /></a>}
   </section>
 

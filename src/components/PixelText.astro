@@ -1,0 +1,48 @@
+---
+// Short labels (the LVL badges) lettered as pixel art rather than set in a
+// second typeface: 3x5 glyphs on the same whole-pixel grid as the icons,
+// drawn in currentColor so the badge's ink and selected states carry over.
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const glyphs: Record<string, string[]> = {
+  L: ['X..', 'X..', 'X..', 'X..', 'XXX'],
+  V: ['X.X', 'X.X', 'X.X', 'X.X', '.X.'],
+  '0': ['XXX', 'X.X', 'X.X', 'X.X', 'XXX'],
+  '1': ['.X.', 'XX.', '.X.', '.X.', 'XXX'],
+  '2': ['XX.', '..X', '.X.', 'X..', 'XXX'],
+  '3': ['XX.', '..X', '.X.', '..X', 'XX.'],
+  '4': ['X.X', 'X.X', 'XXX', '..X', '..X'],
+  '5': ['XXX', 'X..', 'XX.', '..X', 'XX.'],
+  '6': ['.XX', 'X..', 'XXX', 'X.X', 'XXX'],
+  '7': ['XXX', '..X', '.X.', '.X.', '.X.'],
+  '8': ['XXX', 'X.X', 'XXX', 'X.X', 'XXX'],
+  '9': ['XXX', 'X.X', 'XXX', '..X', 'XX.'],
+};
+
+const { text, class: className } = Astro.props;
+const rects: { x: number; y: number }[] = [];
+let x = 0;
+for (const ch of text.toUpperCase()) {
+  if (ch === ' ') { x += 2; continue; }
+  const g = glyphs[ch];
+  if (!g) continue;
+  g.forEach((row, y) => [...row].forEach((c, dx) => { if (c === 'X') rects.push({ x: x + dx, y }); }));
+  x += 4;
+}
+const width = Math.max(x - 1, 1);
+---
+<svg
+  class:list={['pixel-text', className]}
+  viewBox={`0 0 ${width} 5`}
+  width={width * 2}
+  height="10"
+  shape-rendering="crispEdges"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {rects.map((r) => <rect x={r.x} y={r.y} width="1" height="1" />)}
+</svg>

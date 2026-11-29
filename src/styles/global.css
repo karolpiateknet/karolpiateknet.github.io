@@ -437,45 +437,118 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
 }
 @keyframes cell-fill { from { background: var(--cell-empty); } }
 
-/* Series map: four levels as report chapters */
+/* Series map: four levels as report chapters. Each level is the same
+   stack (head, summary, "start here if", steps), and a subgrid lines the
+   stacks up across columns so each band reads across the whole map. */
 .series-map {
   display: grid;
   grid-template-columns: repeat(var(--map-cols, 4), minmax(0, 1fr));
+  column-gap: var(--space-6);
   border-top: 2px solid var(--rule);
-  margin: var(--space-4) 0 0;
+  margin: var(--space-5) 0 0;
 }
 .level {
-  padding: var(--space-3) var(--space-4) var(--space-4) 0;
+  position: relative;
+  display: grid;
+  grid-row: span var(--level-rows, 4);
+  grid-template-rows: subgrid;
+  row-gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5) 0 var(--space-6);
 }
-.level + .level { padding-left: var(--space-4); border-left: 1px solid var(--rule); }
-.level__name .level__no { display: inline-block; min-width: 1.4em; color: var(--blue); font-variant-numeric: tabular-nums; }
-.level__count { font-size: 0.875rem; color: var(--ink-soft); margin: var(--space-1) 0 0; font-variant-numeric: tabular-nums; }
-.level__name { font-size: 1.3rem; font-stretch: 110%; margin: 0; }
-.level__for { font-size: 0.875rem; font-weight: 600; margin: var(--space-1) 0 0; }
+/* Column rules sit in the middle of the gap, so every column gets the same
+   measure and the outer columns still align with the page edges. */
+.level + .level::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--space-6) / -2);
+  border-left: 1px solid var(--rule);
+}
+.level__head > * { margin: 0; }
+/* Each level is drawn like a level-select card: its 8-bit illustration,
+   an ink LVL badge with who the level is for, then the level's name. */
+.level .level__icon { width: 3rem; margin-bottom: var(--space-3); }
+/* The badge sits on top; who the level is for and its name follow on one
+   left edge. (Beside them, the badge pushed names onto two lines in the
+   narrow columns.) */
+.level__heading { display: grid; justify-items: start; gap: var(--space-1); }
+.level__heading > * { margin: 0; }
+.level__heading .level__lvl { margin-bottom: var(--space-2); }
+/* LVL badge: pixel-lettered (PixelText) in paper on an ink block. */
+.level__lvl {
+  display: inline-grid;
+  place-items: center;
+  padding: 6px 7px;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 0;
+}
+/* 3px per pixel: big enough to read beside two lines, still whole pixels. */
+.level__lvl .pixel-text { display: block; width: auto; height: 15px; }
+.level__name { font-size: 1.5rem; font-weight: 800; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.015em; }
+/* Who the level is for, in blue above the name; how far it has got heads
+   its list of steps. */
+.level__for { font-size: 0.9rem; font-weight: 700; color: var(--blue); }
+/* Quieter than the steps it counts: smaller, and the navy ink let down to
+   70% on the stock, which still clears 4.5:1. */
+.level__count { margin: 0 0 var(--space-3); font-size: 0.8rem; color: color-mix(in srgb, var(--ink-soft) 70%, var(--paper)); font-variant-numeric: tabular-nums; }
+.level__summary { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--ink); max-width: var(--measure); }
+/* "Start here if" is the level's entry test, so it is framed on its own:
+   an ink rule all round, never a fill (the Rules Not Cards rule). */
+/* "Start here if" is the level's entry test. It sits in its own subgrid
+   row, so the four panels share one top edge and one height, and it is set
+   on the sunk stock with no rule round it: the map already has enough lines.
+   It pulls up under the summary so it reads as that summary's answer. */
+.level .start-if {
+  max-width: none;
+  margin: calc(var(--space-3) - var(--space-4)) 0 0;
+  padding: var(--space-4);
+  border: none;
+  background: var(--paper-sunk);
+  line-height: 1.5;
+}
+.level .start-if__label { margin-bottom: var(--space-2); }
 .level__more { font-size: 0.875rem; color: var(--ink-soft); margin: var(--space-2) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--rule-soft); }
-.level__summary { font-size: 0.95rem; color: var(--ink-soft); margin: var(--space-2) 0 var(--space-3); }
 .steps { list-style: none; margin: 0; padding: 0; }
 .step {
   display: grid;
   grid-template-columns: var(--cell) 1fr;
-  gap: var(--space-2);
+  gap: var(--space-3);
   align-items: start;
-  padding: var(--space-2) 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--rule-soft);
   line-height: 1.35;
   font-size: 0.95rem;
 }
 .step + .step { margin-top: 0; }
+.level .step:first-child { border-top: none; }
 .step .cell { margin-top: 0.1rem; }
+/* A published step's cell carries an 8-bit tick in paper: 2px pixels on the
+   cell's 16px inner grid, drawn crisp so every pixel lands whole. */
+.step .cell--live,
+.lt__post .cell--live {
+  background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges' fill='%23eef0ec'%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
 .step__title { font-weight: 600; }
 .step__title a { color: var(--ink); --ul: var(--blue); }
 .step__title a:hover { color: var(--blue); }
 .step--soon .step__title { font-weight: 400; color: var(--ink-soft); }
-.step__soon { font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
-.step__blurb { display: block; margin-top: var(--space-1); font-size: 0.9rem; font-weight: 400; color: var(--ink-soft); }
+.step__soon { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--ink-soft); }
+.step__blurb { display: block; margin-top: var(--space-2); font-size: 0.9rem; font-weight: 400; line-height: 1.45; color: var(--ink-soft); }
 
-@media (max-width: 1040px) { .series-map { --map-cols: 2; } .level:nth-child(3) { padding-left: 0; border-left: none; } .level:nth-child(n+3) { border-top: 1px solid var(--rule); } }
-@media (max-width: 640px) { .series-map { --map-cols: 1; } .level, .level + .level { padding-left: 0; border-left: none; } .level + .level { border-top: 1px solid var(--rule); } }
+/* Four columns only where each one gets room to breathe; two below that. */
+@media (max-width: 1279px) {
+  .series-map { --map-cols: 2; }
+  .level:nth-child(odd)::before { content: none; }
+  .level:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  .series-map { --map-cols: 1; }
+  .level + .level::before { content: none; }
+  .level + .level { border-top: 1px solid var(--rule); }
+}
 
 /* ---------- Sections ---------- */
 .section { margin-top: var(--space-7); }
@@ -552,8 +625,39 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
 
 /* ---------- Page heads (About, series, tags) ---------- */
 .page-head { padding-top: var(--space-5); }
-.page-head h1 { margin: 0; max-width: 20ch; }
+/* A page title outranks every section heading below it: the masthead's
+   scale, not the 3.5rem the section heads stop at. */
+.page-head h1 {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 800;
+  font-stretch: 115%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
 .page-head__status { margin: var(--space-3) 0 0; font-size: 0.95rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+/* Split head (series page): the title across two columns, the lede and its
+   action in a wider third, from the title's top. Only where the action fits
+   that column on one line; narrower screens stack. */
+@media (min-width: 1000px) {
+  .page-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-areas:
+      "status status status"
+      "title title lede"
+      "title title acts";
+    align-items: start;
+  }
+  .page-head--split .page-head__status { grid-area: status; }
+  .page-head--split h1 { grid-area: title; }
+  .page-head--split .page-head__lede { grid-area: lede; margin: 0; padding: 0.35rem 0 0 var(--space-4); font-size: 1.1rem; }
+  .page-head--split .action { grid-area: acts; justify-self: start; margin: var(--space-4) 0 0 var(--space-4); }
+}
+/* Above the title, the status reads as the page's running count. */
+.page-head__status:first-child { margin: 0 0 var(--space-3); }
 .page-head__lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 58ch; margin: var(--space-3) 0 0; }
 .page-head .action { margin-top: var(--space-4); }
 
@@ -683,7 +787,7 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
   margin: 0;
 }
 .lt__post .cell { margin-top: 0.3rem; }
-.lt__post-title { display: inline; font-size: 1.2rem; font-weight: 700; font-stretch: 106%; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.lt__post-title { display: inline; font-size: 1.2rem; font-weight: 700; font-stretch: 106%; line-height: 1.3; color: var(--ink); text-decoration: none; --ul: var(--blue); }
 .lt__post-title:hover { color: var(--blue); }
 .lt__post-desc { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: var(--measure); }
 .lt__meter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--rule-soft); }
@@ -720,8 +824,9 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
 .lt__tab + .lt__tab { border-top: 1px solid var(--rule-soft); }
 .lt__tab {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: auto auto;
+  row-gap: var(--space-1);
   column-gap: var(--space-3);
   text-align: left;
   font: inherit;
@@ -732,29 +837,13 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
   min-height: 48px;
   transition: color 0.2s var(--ease-out);
 }
-/* Level numbers sit in an ink-outlined square; only the selected level's
-   square fills Signal Orange, so the block never shows more than one
-   orange marker at a time. */
-.lt__tab-no,
-.lt__panel-title .level__no {
-  display: inline-grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: none;
-  background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 2px var(--rule);
-  font-weight: 800;
-  font-stretch: 112%;
-  font-size: 1.15rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  transition: background 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-}
-.lt__tab-no { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
-.lt__tab-name { grid-column: 2; grid-row: 1; font-size: 1.35rem; font-weight: 600; font-stretch: 106%; line-height: 1.15; }
-.lt__tab-for { grid-column: 2; grid-row: 2; font-size: 0.875rem; margin-top: var(--space-1); }
+/* Each tab is a level-select row, the same object as the series page's
+   level cards: the ink LVL badge and who it is for, then the level's name.
+   Only the selected level's badge turns Signal Orange, so the block never
+   shows more than one orange marker at a time. */
+.lt__tab-no { grid-column: 1; grid-row: 1 / span 2; align-self: center; justify-self: start; transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+.lt__tab-for { grid-column: 2; grid-row: 1; align-self: center; font-size: 0.85rem; font-weight: 700; color: var(--blue); }
+.lt__tab-name { grid-column: 2; grid-row: 2; font-size: 1.35rem; font-weight: 600; font-stretch: 106%; line-height: 1.15; }
 .lt__tab-go {
   grid-column: 3;
   grid-row: 1 / span 2;
@@ -768,7 +857,7 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
 .lt__tab-go .pixel-icon { width: 16px; }
 .lt__tab:hover { color: var(--ink); }
 .lt__tab[aria-selected="true"] { color: var(--ink); }
-.lt__tab[aria-selected="true"] .lt__tab-no { background: var(--orange); box-shadow: inset 0 0 0 2px var(--orange); color: var(--on-orange); }
+.lt__tab[aria-selected="true"] .lt__tab-no { background: var(--orange); color: var(--on-orange); }
 .lt__tab[aria-selected="true"] .lt__tab-name { font-weight: 800; }
 .lt__tab[aria-selected="true"] .lt__tab-go { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -844,102 +933,119 @@ main:has(.slide) { padding-bottom: 0; }
   }
 }
 
-/* Entrances. Each slide arrives its own way, built from the report's
-   materials: rules are drawn across, headings are set up from their
-   baseline, lists come in as lists. Nothing is hidden without JS. */
+/* Entrances: one grammar for the whole deck. Every slide is set like a page
+   of the report, in the same four beats on the same clock:
+     beat 0  the heading is set up from its baseline (pixel art steps in here)
+     beat 1  the rule that frames the section is drawn left to right
+     beat 2  the supporting line and the section's action rise
+     beat 3  the content files in as a list, top to bottom
+   One distance, one duration, one curve. The masthead plays the same beats
+   once on load. Nothing is hidden without JS. */
+:root {
+  --in-dur: 0.7s;
+  --in-y: 12px;
+  --in-b1: 0.12s;
+  --in-b2: 0.24s;
+  --in-b3: 0.36s;
+  --in-stagger: 60ms;
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* 1. Masthead, on load: the claim, the lede, the action and the figures
-     rise in turn. Movement only, never opacity or clip-path, so the hero
-     is complete even if the animation is paused or never runs. */
-  .slide--first .masthead__title { animation: rise 0.75s var(--ease-out) backwards; }
-  /* Lede and the primary action rise in but never start hidden: if the
-     animation is paused or never runs, they are still there to read and click. */
-  .slide--first .masthead__lede { animation: rise 0.6s var(--ease-out) 0.25s backwards; }
-  .slide--first .masthead__actions { animation: rise 0.5s var(--ease-out) 0.4s backwards; }
-  .slide--first .figures { animation: rise 0.9s var(--ease-out) 0.45s backwards; }
-  .slide--first .figure__num { animation: rise 0.7s var(--ease-out) backwards; animation-delay: calc(0.65s + var(--n, 0) * 0.09s); }
-  .slide--first .figure:nth-child(2) .figure__num { --n: 1; }
-  .slide--first .figure:nth-child(3) .figure__num { --n: 2; }
+  /* Masthead, on load. Movement only, never opacity or clip-path, so the
+     hero is complete even if the animation is paused or never runs. */
+  .slide--first .masthead__title { animation: rise var(--in-dur) var(--ease-out) backwards; }
+  .slide--first .masthead__lede,
+  .slide--first .masthead__actions { animation: rise var(--in-dur) var(--ease-out) var(--in-b2) backwards; }
+  .slide--first .figure { animation: rise var(--in-dur) var(--ease-out) backwards; animation-delay: calc(var(--in-b3) + var(--n, 0) * var(--in-stagger)); }
+  .slide--first .figure:nth-child(2) { --n: 1; }
+  .slide--first .figure:nth-child(3) { --n: 2; }
 
-  .deck-ready .slide [data-in],
+  /* Every slide after it, as it arrives. */
   .deck-ready .slide .section__head h2,
   .deck-ready .slide .section__head p,
-  .deck-ready .slide--levels .lt__body,
+  .deck-ready .slide .section__head .action,
   .deck-ready .slide--levels .lt__tab,
-  .deck-ready .slide--earlier .archive__item,
+  .deck-ready .slide--levels .lt__panels,
+  .deck-ready .slide--earlier .archive__year,
   .deck-ready .slide--last .invite__line,
-  .deck-ready .slide--last .invite__sub,
-  .deck-ready .slide--last .action {
+  .deck-ready .slide--last .action,
+  .deck-ready .slide--last .invite__sub {
     transition:
-      clip-path 0.8s var(--ease-out),
-      transform 0.8s var(--ease-out),
-      opacity 0.6s var(--ease-out);
+      clip-path var(--in-dur) var(--ease-out),
+      transform var(--in-dur) var(--ease-out),
+      opacity var(--in-dur) var(--ease-out);
   }
+
+  /* Beat 0: headings are set up from their baseline. */
   .deck-ready .slide:not(.is-in) .section__head h2,
-  .deck-ready .slide:not(.is-in) .invite__line { clip-path: inset(0 0 100% 0); transform: translateY(0.35em); }
-  .deck-ready .slide:not(.is-in) .section__head p,
-  .deck-ready .slide:not(.is-in) .invite__sub,
-  .deck-ready .slide--last:not(.is-in) .action { opacity: 0; }
+  .deck-ready .slide--last:not(.is-in) .invite__line { clip-path: inset(0 0 100% 0); transform: translateY(var(--in-y)); }
+  /* Pixel art steps in on the same beat, a pixel row at a time. */
+  .deck-ready .slide--last .invite__icon { transition: clip-path 0.48s steps(8, end); }
+  .deck-ready .slide--last:not(.is-in) .invite__icon { clip-path: inset(0 0 100% 0); }
 
-  /* 2. Levels: the rule under the heading is drawn, then the tabs file in. */
-  /* Fade and lift, not clip-path: clip-path also clips the click area, so
-     the post links stayed unclickable until the reveal finished. */
-  .deck-ready .slide--levels:not(.is-in) .lt__body { opacity: 0; transform: translateY(12px); }
-  .deck-ready .slide--levels.is-in .lt__body { transition-delay: 0.15s; }
-  .deck-ready .slide--levels:not(.is-in) .lt__tab { opacity: 0; transform: translateX(-12px); }
-  .deck-ready .slide--levels.is-in .lt__tab { transition-delay: calc(0.35s + var(--n, 0) * 0.07s); }
-  .lt__tab:nth-child(2) { --n: 1; }
-  .lt__tab:nth-child(3) { --n: 2; }
-  .lt__tab:nth-child(4) { --n: 3; }
-
-  /* 3. Earlier writing: a list, so it arrives as one, top to bottom. */
-  .deck-ready .slide--earlier:not(.is-in) .archive__item { opacity: 0; transform: translateY(10px); }
-  .deck-ready .slide--earlier.is-in .archive__item { transition-delay: min(calc(0.2s + var(--n, 0) * 0.04s), 0.6s); }
-
-  /* Archive extras: the rule under the heading is drawn left to right, and
-     each year is typed on in four pixel steps before its posts arrive. */
-  .deck-ready .slide--earlier .section__head { position: relative; border-bottom-color: transparent; }
-  .deck-ready .slide--earlier .section__head::after {
+  /* Beat 1: the frame rule is drawn left to right. The resting rule is kept
+     as a border and only swapped for a drawn one once the script is in. */
+  .deck-ready .slide--earlier .section__head,
+  .deck-ready .slide--levels .lt[data-mode] .lt__body { position: relative; border-color: transparent; }
+  .deck-ready .slide--earlier .section__head::after,
+  .deck-ready .slide--levels .lt[data-mode] .lt__body::before {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -2px;
     height: 2px;
     background: var(--rule);
     transform-origin: left;
-    transition: transform 0.9s var(--ease-out) 0.1s;
+    transition: transform var(--in-dur) var(--ease-out);
   }
-  .deck-ready .slide--earlier:not(.is-in) .section__head::after { transform: scaleX(0); }
-  .deck-ready .slide--earlier .archive__label { transition: clip-path 0.32s steps(4, end); transition-delay: calc(0.3s + var(--y, 0) * 0.12s); }
+  .deck-ready .slide--earlier .section__head::after { bottom: -2px; }
+  .deck-ready .slide--levels .lt[data-mode] .lt__body::before { top: -2px; }
+  .deck-ready .slide--earlier.is-in .section__head::after,
+  .deck-ready .slide--levels.is-in .lt__body::before { transition-delay: var(--in-b1); }
+  .deck-ready .slide--earlier:not(.is-in) .section__head::after,
+  .deck-ready .slide--levels:not(.is-in) .lt__body::before { transform: scaleX(0); }
+
+  /* Beat 2: the supporting line and the section's action rise. */
+  .deck-ready .slide:not(.is-in) .section__head p,
+  .deck-ready .slide:not(.is-in) .section__head .action,
+  .deck-ready .slide--last:not(.is-in) .action,
+  .deck-ready .slide--last:not(.is-in) .invite__sub { opacity: 0; transform: translateY(var(--in-y)); }
+  .deck-ready .slide.is-in .section__head p,
+  .deck-ready .slide.is-in .section__head .action,
+  .deck-ready .slide--last.is-in .action,
+  .deck-ready .slide--last.is-in .invite__sub { transition-delay: var(--in-b2); }
+
+  /* Beat 3: content files in as a list. Fade and lift, never clip-path:
+     clip-path also clips the click area, so links stay dead until it ends. */
+  .deck-ready .slide--levels:not(.is-in) .lt__tab,
+  .deck-ready .slide--levels:not(.is-in) .lt__panels,
+  .deck-ready .slide--earlier:not(.is-in) .archive__year { opacity: 0; transform: translateY(var(--in-y)); }
+  .deck-ready .slide--levels.is-in .lt__tab,
+  .deck-ready .slide--earlier.is-in .archive__year { transition-delay: min(calc(var(--in-b3) + var(--n, 0) * var(--in-stagger)), 0.7s); }
+  .deck-ready .slide--levels.is-in .lt__panels { transition-delay: var(--in-b3); }
+  .lt__tab:nth-child(2) { --n: 1; }
+  .lt__tab:nth-child(3) { --n: 2; }
+  .lt__tab:nth-child(4) { --n: 3; }
+  .archive__year { --n: var(--y, 0); }
+  /* A year's figure is typed on in pixel steps as its row lands. */
+  .deck-ready .slide--earlier .archive__label { transition: clip-path 0.32s steps(4, end); }
+  .deck-ready .slide--earlier.is-in .archive__label { transition-delay: calc(var(--in-b3) + var(--n, 0) * var(--in-stagger)); }
   .deck-ready .slide--earlier:not(.is-in) .archive__label { clip-path: inset(0 100% 0 0); }
 
-  /* 4. Invitation: the chat icon scans in, the line is set from its
-     baseline, then the button and the note follow. */
-  .deck-ready .slide--last .invite__icon { transition: clip-path 0.48s steps(8, end); }
-  .deck-ready .slide--last:not(.is-in) .invite__icon { clip-path: inset(0 0 100% 0); }
-  .deck-ready .slide--last.is-in .invite__line { transition-delay: 0.2s; }
-  .deck-ready .slide--last.is-in .action { transition-delay: 0.45s; }
-  .deck-ready .slide--last.is-in .invite__sub { transition-delay: 0.6s; }
-  .deck-ready .slide--last:not(.is-in) .action { transform: translateY(8px); }
-
-  /* Level meter: a level's live cells fill in order each time it opens. */
-  .lt__panel:not([hidden]) .lt__meter .cell--live { animation: cell-fill 0.3s steps(2, end) backwards; animation-delay: calc(0.15s + var(--i, 0) * 60ms); }
-
-  .deck-ready .slide.is-in .section__head p { transition-delay: 0.3s; }
 }
 
-/* Reduced motion: no movement, a short fade so arrival still reads. */
+/* Reduced motion: no movement, the same short fade on every slide. */
 @media (prefers-reduced-motion: reduce) {
   .deck-ready .slide .section__head,
+  .deck-ready .slide--levels .lt__body,
   .deck-ready .slide--earlier .archive,
   .deck-ready .slide--last .invite { transition: opacity 0.2s linear; }
   .deck-ready .slide:not(.is-in) .section__head,
+  .deck-ready .slide--levels:not(.is-in) .lt__body,
   .deck-ready .slide--earlier:not(.is-in) .archive,
   .deck-ready .slide--last:not(.is-in) .invite { opacity: 0; }
 }
 
-@keyframes rise { from { transform: translateY(8px); } }
+@keyframes rise { from { transform: translateY(var(--in-y)); } }
 
 /* ---------- 8-bit layer: pixel icons and cursors ---------- */
 /* Icons sit on a 16-pixel grid and are only ever drawn at whole multiples
@@ -948,7 +1054,6 @@ main:has(.slide) { padding-bottom: 0; }
 .px-k { fill: var(--ink); }
 .px-b { fill: var(--blue); }
 
-.level__icon { width: 3rem; margin-bottom: var(--space-3); }
 .lost__mark { display: flex; align-items: flex-end; gap: var(--space-4); }
 .lost__icon { width: 6rem; }
 
@@ -991,7 +1096,6 @@ input, textarea, [contenteditable="true"] { cursor: text; }
   font-variant-numeric: lining-nums tabular-nums;
 }
 .archive__list { grid-column: 2 / span 2; list-style: none; margin: 0; padding: 0; }
-.archive__item + .archive__item { border-top: 1px solid var(--rule-soft); }
 .archive__link {
   display: flex;
   align-items: baseline;
@@ -1005,6 +1109,11 @@ input, textarea, [contenteditable="true"] { cursor: text; }
 .archive__date,
 .archive__where { flex: none; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .archive__link:hover .archive__title { color: var(--blue); }
+/* Only the title underlines on hover, never the whole row. The title is a
+   flex item, so its underline room is reserved at rest: adding the padding
+   on hover would push every row below it down. */
+.archive__link:hover { background-image: none; }
+.archive__title { padding-bottom: 3px; }
 @media (max-width: 760px) {
   .archive__year { grid-template-columns: 1fr; }
   .archive__list { grid-column: 1; margin-top: var(--space-2); }
@@ -1054,7 +1163,7 @@ body:has(.invite--band) .site-footer a { color: var(--paper); }
 /* Links that read as blocks (brand, nav, titles, cells) carry no resting
    underline; titles get the solid pixel line on hover instead. */
 .site-header__brand, .site-nav a, .series-strip__name a, .entry__title a,
-.series-nav__link, .lt__post-title, .archive__link {
+.series-nav__link, .archive__link {
   background-image: none;
   padding-bottom: 0;
 }

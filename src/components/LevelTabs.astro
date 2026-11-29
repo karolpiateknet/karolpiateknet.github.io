@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import { getSeriesStatus } from '../data/series-status';
 import ArrowIcon from './ArrowIcon.astro';
 import PixelIcon from './PixelIcon.astro';
+import PixelText from './PixelText.astro';
 
 interface Props {
   title: string;
@@ -40,7 +41,7 @@ const posts = new Map((await getCollection('posts')).map((p) => [p.id, p]));
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
             >
-              <span class="lt__tab-no">{level.number}</span>
+              <span class="lt__tab-no level__lvl" aria-hidden="true"><PixelText text={`LVL ${level.number}`} /></span><span class="visually-hidden">Level {level.number}: </span>
               <span class="lt__tab-name">{level.name}</span>
               <span class="lt__tab-for">{level.audience}</span>
               <span class="lt__tab-go" aria-hidden="true"><PixelIcon name="arrow" /></span>
@@ -51,7 +52,7 @@ const posts = new Map((await getCollection('posts')).map((p) => [p.id, p]));
         <div class="lt__panels">
           {levels.map((level) => (
             <section class="lt__panel" id={`lt-panel-${level.number}`} aria-labelledby={`lt-title-${level.number}`}>
-              <h3 class="lt__panel-title" id={`lt-title-${level.number}`}><span class="level__no">{level.number}</span><a class="lt__panel-link" href={`${planHref}#level-${level.number}`}>{level.name} <ArrowIcon /></a></h3>
+              <h3 class="lt__panel-title" id={`lt-title-${level.number}`}><span class="level__lvl" aria-hidden="true"><PixelText text={`LVL ${level.number}`} /></span><span class="visually-hidden">Level {level.number}: </span><a class="lt__panel-link" href={`${planHref}#level-${level.number}`}>{level.name} <ArrowIcon /></a></h3>
               <p class="lt__for">{level.audience}</p>
               <p class="lt__summary">{level.summary}</p>
               <p class="start-if"><span class="start-if__label">Start here if</span> {level.startIf}</p>
@@ -70,9 +71,6 @@ const posts = new Map((await getCollection('posts')).map((p) => [p.id, p]));
                 })}
               </ul>
               <div class="lt__meter">
-                <span class="cells__group" aria-hidden="true">
-                  {level.steps.map((step, i) => <span class={`cell${step.live ? ' cell--live' : ''}`} style={`--i: ${i}`}></span>)}
-                </span>
                 <p class="lt__more">
                   {level.liveCount} of {level.steps.length} live{level.steps.length > level.liveCount && `, ${level.steps.length - level.liveCount} more coming`}
                 </p>
