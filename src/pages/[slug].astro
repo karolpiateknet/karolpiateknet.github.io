@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { allSteps, seriesPath, seriesTitle } from '../data/ai-series';
@@ -15,6 +17,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+
+// Social preview: the post's own `image`, else its card from
+// scripts/og/render.sh, else Base falls back to the site card.
+const cardPath = `/assets/images/og/${post.id}.png`;
+const ogImage = post.data.image ?? (existsSync(join(process.cwd(), 'public', cardPath)) ? cardPath : undefined);
 
 // Series position: the hub is "Start", the rest are numbered steps.
 // Prev/next skip steps whose post does not exist yet.
@@ -54,7 +61,7 @@ const inline = (text: string) =>
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 ---
-<Base title={post.data.title} description={post.data.description} ogImage={post.data.image} redirectTo={post.data.redirectTo}>
+<Base title={post.data.title} description={post.data.description} ogImage={ogImage} redirectTo={post.data.redirectTo}>
   <article class:list={['post', { 'post--rail': hasRail }]}>
     <header class="post-header">
       <h1>{post.data.title}</h1>

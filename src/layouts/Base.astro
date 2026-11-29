@@ -18,6 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 // Every page needs an og:image, or LinkedIn and others show a link with no
 // preview. Cards are rendered by scripts/og/render.sh (1200x630).
 const ogImageUrl = new URL(ogImage ?? '/assets/images/og/default.png', Astro.site).toString();
+const isCard = !ogImage || ogImage.startsWith('/assets/images/og/');
 
 // Cloudflare Web Analytics: cookieless, so no consent banner is needed.
 // Paste the site token from Cloudflare dashboard > Analytics & Logs > Web Analytics.
@@ -38,8 +39,8 @@ const cloudflareAnalyticsToken = 'bd00af875b694171b55ddcc448196800';
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Swifty Friday" />
     <meta property="og:image" content={ogImageUrl} />
-    {!ogImage && <meta property="og:image:width" content="1200" />}
-    {!ogImage && <meta property="og:image:height" content="630" />}
+    {isCard && <meta property="og:image:width" content="1200" />}
+    {isCard && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
     {redirectTo && <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />}
