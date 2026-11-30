@@ -61,7 +61,13 @@ const inline = (text: string) =>
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 ---
-<Base title={post.data.title} description={post.data.description} ogImage={ogImage} redirectTo={post.data.redirectTo}>
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogImage={ogImage}
+  redirectTo={post.data.redirectTo}
+  article={{ published: post.data.date, tags: post.data.tags }}
+>
   <article class:list={['post', { 'post--rail': hasRail }]}>
     <header class="post-header">
       <h1>{post.data.title}</h1>

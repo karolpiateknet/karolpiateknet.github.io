@@ -9,9 +9,12 @@ interface Props {
   ogImage?: string;
   wide?: boolean;
   redirectTo?: string;
+  /** Set on blog posts: switches og:type to article and adds BlogPosting data. */
+  article?: { published: Date; tags: string[] };
+  noindex?: boolean;
 }
 
-const { title, description, ogImage, wide = false, redirectTo } = Astro.props;
+const { title, description, ogImage, wide = false, redirectTo, article, noindex = false } = Astro.props;
 const fullTitle = title === 'Karol Piątek' ? `${title} - Swifty Friday` : `${title} - Karol Piątek`;
 const desc = description ?? 'Karol Piątek on making AI useful in engineering teams: guardrails, workflow and an AI SDLC, measured on a real team.';
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -19,6 +22,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 // preview. Cards are rendered by scripts/og/render.sh (1200x630).
 const ogImageUrl = new URL(ogImage ?? '/assets/images/og/default.png', Astro.site).toString();
 const isCard = !ogImage || ogImage.startsWith('/assets/images/og/');
+
+// Structured data (schema.org JSON-LD) so search engines know who writes
+// the site and what each post is: author, dates, image.
+const siteUrl = new URL('/', Astro.site).toString();
+const person = {
+  '@type': 'Person',
+  '@id': `${siteUrl}#person`,
+  name: 'Karol Piątek',
+  url: new URL('/about/', Astro.site).toString(),
+  sameAs: ['https://www.linkedin.com/in/karolpiatek/', 'https://github.com/karolpiateknet'],
+};
+const isHome = Astro.url.pathname === '/';
+const jsonLd = redirectTo
+  ? undefined
+  : article
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description: desc,
+        image: ogImageUrl,
+        datePublished: article.published.toISOString(),
+        url: canonical,
+        mainEntityOfPage: canonical,
+        keywords: article.tags.join(', '),
+        inLanguage: 'en',
+        author: person,
+        publisher: { '@id': `${siteUrl}#person` },
+      }
+    : isHome
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { '@type': 'WebSite', '@id': `${siteUrl}#website`, url: siteUrl, name: 'Swifty Friday', inLanguage: 'en', publisher: { '@id': `${siteUrl}#person` } },
+            person,
+          ],
+        }
+      : undefined;
 
 // Cloudflare Web Analytics: cookieless, so no consent banner is needed.
 // Paste the site token from Cloudflare dashboard > Analytics & Logs > Web Analytics.
@@ -35,7 +76,11 @@ const cloudflareAnalyticsToken = 'bd00af875b694171b55ddcc448196800';
     {!redirectTo && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content="Karol Piątek" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Swifty Friday" />
     <meta property="og:image" content={ogImageUrl} />
@@ -43,6 +88,7 @@ const cloudflareAnalyticsToken = 'bd00af875b694171b55ddcc448196800';
     {isCard && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {redirectTo && <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />}
     {redirectTo && <link rel="canonical" href={redirectTo} />}
     <link rel="alternate" type="application/rss+xml" title="Swifty Friday" href="/rss.xml" />

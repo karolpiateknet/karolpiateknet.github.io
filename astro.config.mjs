@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
 import remarkGemoji from 'remark-gemoji';
 
 // Posts are written with `#` for their sections, but the page title is the
@@ -24,13 +25,26 @@ function rehypeDemoteHeadings() {
   };
 }
 
+// Sitemap: only pages worth ranking. Posts that redirect to another site
+// and the app legal pages (kept for the App Store) stay out.
+const redirectSlugs = new Set(
+  readdirSync('./src/content/posts')
+    .filter((f) => f.endsWith('.md'))
+    .filter((f) => /^redirectTo:/m.test(readFileSync(`./src/content/posts/${f}`, 'utf8')))
+    .map((f) => f.replace(/\.md$/, '')),
+);
+const sitemapFilter = (page) => {
+  const slug = new URL(page).pathname.split('/').filter(Boolean)[0] ?? '';
+  return !redirectSlugs.has(slug) && !/^(unavoid|focus-rewards)-/.test(slug);
+};
+
 export default defineConfig({
   site: 'https://swiftyfriday.com',
   trailingSlash: 'ignore',
   build: {
     format: 'directory',
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: sitemapFilter })],
   markdown: {
     remarkPlugins: [remarkGemoji],
     rehypePlugins: [rehypeDemoteHeadings],
