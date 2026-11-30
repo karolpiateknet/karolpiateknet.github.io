@@ -165,5 +165,5 @@ The rules are the same as with the backend PR:
 
 <div class="banner">
   <p class="banner__big">Don't report it. Propose it.</p>
-  <p class="banner__sub">Team boundaries used to be knowledge boundaries. Agents make the knowledge cheap, so the boundary is just the review. Bringing this into your team and want to talk through where to start? <a href="https://www.linkedin.com/in/karolpiatek/">Message me on LinkedIn</a>.</p>
+  <p class="banner__sub">Team boundaries used to be knowledge boundaries. Agents make the knowledge cheap, so the boundary is just the review.</p>
 </div>

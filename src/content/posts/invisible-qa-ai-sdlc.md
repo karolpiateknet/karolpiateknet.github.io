@@ -316,5 +316,5 @@ You do not need all of it on day one. In order, from cheapest to most work:
 
 <div class="banner">
   <p class="banner__big">The best testing process is the one nobody notices.</p>
-  <p class="banner__sub">Agents write more of the code every month. If testing stays a manual phase at the end, it becomes the bottleneck. Wire it into the steps that already happen, and testing scales with the agents instead of against them. Bringing this into your team and want to talk through where to start? <a href="https://www.linkedin.com/in/karolpiatek/">Message me on LinkedIn</a>.</p>
+  <p class="banner__sub">Agents write more of the code every month. If testing stays a manual phase at the end, it becomes the bottleneck. Wire it into the steps that already happen, and testing scales with the agents instead of against them.</p>
 </div>

@@ -343,5 +343,5 @@ You probably own most of this already. In order:
 
 <div class="banner">
   <p class="banner__big">Review the decision, not the formatting.</p>
-  <p class="banner__sub">Build the bottom of the pyramid once and every engineer, and every agent, stands on it. Bringing this into your team and want to talk through where to start? <a href="https://www.linkedin.com/in/karolpiatek/">Message me on LinkedIn</a>.</p>
+  <p class="banner__sub">Build the bottom of the pyramid once and every engineer, and every agent, stands on it.</p>
 </div>

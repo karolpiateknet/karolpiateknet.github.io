@@ -138,5 +138,5 @@ The owner's week is concrete: read the review-mining report and decide which rul
 
 <div class="banner">
   <p class="banner__big">No single piece does miracles. Connected, they compound.</p>
-  <p class="banner__sub">Skills, guardrails, workflow, testing, review and refactoring, built as one system. Bringing this into your team and want to talk through where to start? <a href="https://www.linkedin.com/in/karolpiatek/">Message me on LinkedIn</a>.</p>
+  <p class="banner__sub">Skills, guardrails, workflow, testing, review and refactoring, built as one system.</p>
 </div>
