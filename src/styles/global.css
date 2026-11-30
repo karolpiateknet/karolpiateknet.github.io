@@ -741,7 +741,7 @@ a.cell:hover { background: var(--orange); border-color: var(--orange); }
   border-bottom: 2px solid var(--rule);
 }
 .banner__big { font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 800; font-stretch: 110%; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
-.banner__sub { margin: var(--space-3) 0 0; color: var(--ink-soft); font-size: 1rem; max-width: 52ch; }
+.banner__sub { margin: var(--space-3) 0 0; color: var(--ink); max-width: var(--measure); }
 
 /* ---------- 404 ---------- */
 .lost { padding-block: var(--space-6); }
