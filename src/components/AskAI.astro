@@ -11,7 +11,7 @@ interface Props {
 
 const { slug } = Astro.props;
 const site = Astro.site ?? new URL('https://swiftyfriday.com');
-const postUrl = new URL(`/${slug}`, site).toString();
+const postUrl = new URL(`/${slug}/`, site).toString();
 const prompt = `Read ${postUrl} and help me apply it to my team. First ask me two or three short questions about my team and setup. Then tell me which steps from the article to do first, which to skip for now, and why.`;
 const claude = `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
 const chatgpt = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;

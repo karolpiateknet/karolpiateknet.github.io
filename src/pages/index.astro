@@ -34,14 +34,14 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     </p>
 
     <div class="masthead__actions">
-      {start.live && <a class="action" href={`/${start.slug}`}>Start the series <ArrowIcon /></a>}
+      {start.live && <a class="action" href={`/${start.slug}/`}>Start the series <ArrowIcon /></a>}
     </div>
 
     <Figures items={homeFigures} />
   </section>
 
   <section class="slide slide--levels" id="writing" aria-labelledby="path">
-    <LevelTabs title="AI for teams, level by level" headingId="path" planHref="/ai-for-teams" />
+    <LevelTabs title="AI for teams, level by level" headingId="path" planHref="/ai-for-teams/" />
   </section>
 
   <section class="section slide slide--earlier" aria-labelledby="earlier">
@@ -50,7 +50,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
         <h2 id="earlier">Before the agents</h2>
         <p class="archive__dek">iOS testing, security and craft, {firstYear} to {lastYear}.</p>
       </div>
-      <a class="action action--quiet archive__all" href="/writing">All writing <ArrowIcon /></a>
+      <a class="action action--quiet archive__all" href="/writing/">All writing <ArrowIcon /></a>
     </div>
     <div class="archive">
       {years.map(([year, yearPosts], y) => (
@@ -59,7 +59,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
           <ul class="archive__list">
             {yearPosts.map((post) => (
               <li class="archive__item" style={`--n: ${post.n}`}>
-                <a class="archive__link" href={post.data.redirectTo ?? `/${post.id}`}>
+                <a class="archive__link" href={post.data.redirectTo ?? `/${post.id}/`}>
                   <span class="archive__title">{post.data.title}</span>
                   {post.data.redirectTo
                     ? <span class="archive__where">{host(post.data.redirectTo)} <ExternalIcon /></span>

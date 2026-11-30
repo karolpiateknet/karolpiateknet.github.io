@@ -18,7 +18,7 @@ export interface SeriesLevel {
 }
 
 export const seriesTitle = 'AI for teams';
-export const seriesPath = '/ai-for-teams';
+export const seriesPath = '/ai-for-teams/';
 
 export const seriesStart: SeriesStep = {
   title: 'AI is a system, not a skill',

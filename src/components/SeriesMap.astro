@@ -32,7 +32,7 @@ const { levels } = await getSeriesStatus();
             <li class={`step${step.live ? '' : ' step--soon'}`}>
               <span class={`cell${step.live ? ' cell--live' : ''}`} aria-hidden="true"></span>
               <span class="step__title">
-                {step.live ? <a href={`/${step.slug}`}>{step.title}</a> : step.title}
+                {step.live ? <a href={`/${step.slug}/`}>{step.title}</a> : step.title}
                 {!step.live && <span class="step__soon"><span class="visually-hidden">, </span>Coming soon</span>}
                 {blurbs && <span class="step__blurb">{step.blurb}</span>}
               </span>

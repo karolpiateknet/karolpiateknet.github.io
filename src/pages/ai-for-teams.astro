@@ -19,7 +19,7 @@ const { start, liveCount, totalCount } = await getSeriesStatus();
     <p class="page-head__lede">
       The path a team actually walks with AI agents, from the habits one engineer can start tomorrow to owning AI like CI. Each step builds on the one before it, and each one comes from running it on a real team.
     </p>
-    {start.live && <a class="action" href={`/${start.slug}`}>Start here: {start.title} <ArrowIcon /></a>}
+    {start.live && <a class="action" href={`/${start.slug}/`}>Start here: {start.title} <ArrowIcon /></a>}
   </section>
 
   <section class="section" aria-labelledby="levels">

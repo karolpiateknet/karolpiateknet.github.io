@@ -63,7 +63,7 @@ const posts = new Map((await getCollection('posts')).map((p) => [p.id, p]));
                     <li class="lt__post">
                       <span class="cell cell--live" aria-hidden="true"></span>
                       <div>
-                        <a class="lt__post-title" href={`/${step.slug}`}>{post?.data.title ?? step.title}</a>
+                        <a class="lt__post-title" href={`/${step.slug}/`}>{post?.data.title ?? step.title}</a>
                         <p class="lt__post-desc">{step.blurb}</p>
                       </div>
                     </li>

@@ -21,7 +21,7 @@ const cellTitle = (s: StepStatus) => (s.number === 0 ? `Start: ${s.title}` : `St
         const here = current && step.slug === current;
         const cls = `cell${step.live ? ' cell--live' : ''}${here ? ' cell--here' : ''}`;
         return step.live ? (
-          <a role="listitem" class={cls} style={`--i: ${n}`} href={`/${step.slug}`} title={cellTitle(step)} aria-label={cellTitle(step)} aria-current={here ? 'page' : undefined}></a>
+          <a role="listitem" class={cls} style={`--i: ${n}`} href={`/${step.slug}/`} title={cellTitle(step)} aria-label={cellTitle(step)} aria-current={here ? 'page' : undefined}></a>
         ) : (
           <span role="listitem" class={cls} style={`--i: ${n}`} title={cellTitle(step)} aria-label={cellTitle(step)}></span>
         );

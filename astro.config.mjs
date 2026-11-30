@@ -25,6 +25,26 @@ function rehypeDemoteHeadings() {
   };
 }
 
+// Pages are built as directories (/post/index.html), so their canonical
+// URL ends in "/". Posts link to each other as /post; add the slash so
+// those links skip GitHub Pages' 301 redirect. Files (/rss.xml) and
+// anchors keep their form.
+function rehypeTrailingSlash() {
+  const walk = (node) => {
+    if (node.type === 'element' && node.tagName === 'a') {
+      const href = node.properties?.href;
+      if (typeof href === 'string') {
+        const m = href.match(/^(\/[^?#]*?)([?#].*)?$/);
+        if (m && !m[1].endsWith('/') && !/\.[a-z0-9]+$/i.test(m[1])) {
+          node.properties.href = `${m[1]}/${m[2] ?? ''}`;
+        }
+      }
+    }
+    (node.children ?? []).forEach(walk);
+  };
+  return walk;
+}
+
 // Sitemap: only pages worth ranking. Posts that redirect to another site
 // and the app legal pages (kept for the App Store) stay out.
 const redirectSlugs = new Set(
@@ -47,7 +67,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: sitemapFilter })],
   markdown: {
     remarkPlugins: [remarkGemoji],
-    rehypePlugins: [rehypeDemoteHeadings],
+    rehypePlugins: [rehypeDemoteHeadings, rehypeTrailingSlash],
     shikiConfig: {
       themes: {
         light: 'github-light',

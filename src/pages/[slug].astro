@@ -79,7 +79,7 @@ const inline = (text: string) =>
         {post.data.tags.length > 0 && (
           <span>
             {post.data.tags.map((tag, i) => (
-              <>{i > 0 && ', '}<a href={`/tags/${tag.toLowerCase()}`}>{tag}</a></>
+              <>{i > 0 && ', '}<a href={`/tags/${tag.toLowerCase()}/`}>{tag}</a></>
             ))}
           </span>
         )}
@@ -114,10 +114,10 @@ const inline = (text: string) =>
         <SeriesCells current={post.id} />
         <div class="series-nav__links">
           {prevStep ? (
-            <a class="series-nav__link" href={`/${prevStep.slug}`}><span>Previous</span>{prevStep.title}</a>
+            <a class="series-nav__link" href={`/${prevStep.slug}/`}><span>Previous</span>{prevStep.title}</a>
           ) : <span />}
           {nextStep && (
-            <a class="series-nav__link series-nav__link--next" href={`/${nextStep.slug}`}><span>Next</span>{nextStep.title}</a>
+            <a class="series-nav__link series-nav__link--next" href={`/${nextStep.slug}/`}><span>Next</span>{nextStep.title}</a>
           )}
         </div>
       </nav>
