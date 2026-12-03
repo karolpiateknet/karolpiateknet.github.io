@@ -55,7 +55,7 @@ const redirectSlugs = new Set(
 );
 const sitemapFilter = (page) => {
   const slug = new URL(page).pathname.split('/').filter(Boolean)[0] ?? '';
-  return !redirectSlugs.has(slug) && !/^(unavoid|focus-rewards)-/.test(slug);
+  return !redirectSlugs.has(slug) && !/^(unavoid|ekspozycja|focus-rewards)-/.test(slug);
 };
 
 export default defineConfig({
@@ -63,6 +63,10 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: {
     format: 'directory',
+  },
+  // Ekspozycja is the Polish name of Unavoid; keep its App Store links working.
+  redirects: {
+    '/ekspozycja-tc-pl': '/unavoid-tc-pl/',
   },
   integrations: [sitemap({ filter: sitemapFilter })],
   markdown: {
