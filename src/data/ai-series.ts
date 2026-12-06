@@ -140,6 +140,11 @@ export const seriesLevels: SeriesLevel[] = [
         blurb: 'Change the workflow once, and every agent on the team follows.',
       },
       {
+        title: 'There is no I in the company anymore: one way to write code',
+        slug: 'one-way-to-write-code',
+        blurb: 'Agents work in every repo, so personal code taste costs everyone. One company way to write code, platform by platform.',
+      },
+      {
         title: 'Senior engineer, not senior iOS engineer',
         blurb: 'Specialist on one platform, contributing to all of them, made easy by the same architecture and test patterns everywhere.',
       },
