@@ -104,7 +104,8 @@ A standard that lives in a document drifts the day after it is written. A standa
 
 The design system is the clearest example. Every repo that builds UI needs a skill for it: which component to use when, which tokens exist, what never to build by hand. Left alone, each app team writes its own, and soon there are four design system skills that disagree about the same button. You want exactly one, owned next to the design system itself. When a component changes, one skill changes, and every app builds the new screen the right way.
 
-A fix to a skill reaches every repo at once, with no pull request in each repo. So does a fix found by [mining review comments](/mine-review-comments-with-ai): the rule you add after a comment in one repo stops the same comment in all of them. And since a skill is only a guardrail with an eval, [its evals](/skill-evals) are written once too, and test it for every repo.
+A fix to a skill reaches every repo at once, with no pull request in each repo. So does a fix found by [mining review comments](/mine-review-comments-with-ai): the rule you add after a comment in one repo stops the same comment in all of them. And since a skill is only a guardrail with an eval, its evals are written once too, and test it for every repo.
+<!-- TODO: link the evals post (/skill-evals) once it is published -->
 
 # 🗳️ Disagree with the standard, not around it
 
@@ -150,7 +151,8 @@ The platforms will never be identical, and they should not pretend to be. But "c
 
 1. **Pick the commands.** `build`, `test`, `lint`, `format`, the same names in every repo.
 2. **Make every backend repo the same first:** folder layout, layering, error handling, dependencies. One page, decided once. Then do the same for iOS and for Android.
-3. **Build a repo template** with the structure, Makefile, CI, Dangerfile and agent setup. The [AI starter kit](https://github.com/karolpiateknet/ai-starter-kit) is a starting point.
+3. **Build a repo template** with the structure, Makefile, CI, Dangerfile and agent setup.
+<!-- TODO: link the AI starter kit once it is public -->
 4. **Write one set of skills per platform**, with their evals, and use it in every repo on that platform.
 5. **Agree on how the standard changes:** a pull request to the standards repo, reviewed by people from more than one team.
 6. **Put the gap in the migration bucket.** Every repo that differs from the standard gets small, mechanical tasks for the daily migrator.
