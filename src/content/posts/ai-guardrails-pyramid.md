@@ -61,16 +61,18 @@ The base, and the strongest layer you have: if the mistake does not compile, nob
 Agents rarely make typos. What they do make is a plausible change to one code path that forgets the others. A type that makes the wrong state impossible catches exactly that.
 
 ```swift
-// Before: three properties that can contradict each other.
-// An agent adds a retry, sets isLoading = true and forgets to clear error:
-// the screen shows a spinner on top of an error message.
+// Before: three properties that can contradict
+// each other. An agent adds a retry, sets
+// isLoading = true and forgets to clear error:
+// a spinner on top of an error message.
 @Observable final class ArticleListViewModel {
     var isLoading = false
     var articles: [Article] = []
     var error: Error?
 }
 
-// After: the screen is in exactly one state, and the view has to handle each one
+// After: exactly one state at a time, and the
+// view has to handle each one
 enum ArticleListState {
     case loading
     case loaded([Article])
@@ -173,12 +175,12 @@ let danger = Danger()
 let pr = danger.github.pullRequest
 let changed = danger.git.modifiedFiles + danger.git.createdFiles
 
-// A PR an agent opened still has to be small enough to read.
+// An agent's PR still has to be small enough to read.
 if (pr.additions ?? 0) + (pr.deletions ?? 0) > 400 {
     fail("Over 400 changed lines. Split it so a reviewer can actually read it.")
 }
 
-// Every PR links its ticket (Jira-style keys; adjust to your tracker).
+// Every PR links its ticket (Jira-style keys).
 if pr.body?.range(of: #"[A-Z]+-\d+"#, options: .regularExpression) == nil {
     fail("Add the ticket link to the PR description.")
 }
@@ -239,12 +241,17 @@ Fix everything they report. Do not disable a rule to make it pass.
 ```
 ---
 name: feature-architecture
-description: Use when adding or changing a screen, view model or service in a feature module.
+description: Use when adding or changing a screen,
+  view model or service in a feature module.
 ---
-- Views render state and forward user actions. Nothing else.
-- View models own state and call services. No URLSession, no UserDefaults.
-- Before adding a new service, search Sources/Services for an existing one.
-- New screens get a view model test for every user action.
+- Views render state and forward user actions.
+  Nothing else.
+- View models own state and call services.
+  No URLSession, no UserDefaults.
+- Before adding a new service, search
+  Sources/Services for an existing one.
+- New screens get a view model test for every
+  user action.
 ```
 
 Skills are the softest layer the agent sees, so treat them like code. Review changes to them, and back each one with a small eval built from real PRs where the mistake happened. A skill without an eval is a hope.
@@ -256,13 +263,16 @@ Skills are the softest layer the agent sees, so treat them like code. Review cha
 name: create-pr
 description: Use before opening a pull request.
 ---
-1. Build and run the unit tests. Fix until everything is green.
+1. Build and run the unit tests. Fix until
+   everything is green.
 2. Run the UI tests for every screen you touched.
-3. Review your own changes (git diff main...) in a fresh subagent that did
-   not write the code: bugs, edge cases, missing tests, the rules from the
-   feature skills. Fix what it finds, or explain in the PR why not.
-4. Open the PR as a draft: what changed, why, how it was tested,
-   and what was not tested.
+3. Review your own changes (git diff main...) in
+   a fresh subagent that did not write the code:
+   bugs, edge cases, missing tests, the rules from
+   the feature skills. Fix what it finds, or
+   explain in the PR why not.
+4. Open the PR as a draft: what changed, why, how
+   it was tested, and what was not tested.
 ```
 
 The local review in step 3 is the cheapest review you will ever get. It runs before CI, before a reviewer is assigned, and it uses a fresh context on purpose: the agent that wrote the code is the worst one to judge it, because it already believes it is right.

@@ -5,8 +5,8 @@ tags: ["AI", "testing", "iOS", "process"]
 description: "An agent can write a hundred passing tests in an afternoon. Here are the controls that show which of them would ever fail: specs, fail-first tests and honest reports."
 tldr:
   - "An agent writes tests faster than anyone can check them, and a green suite says nothing about which tests would ever fail."
-  - "Four controls: a spec every test points to, tests that must fail first, a review of the suite itself, and reports that list what was not checked."
-  - "Every feature ends with a video of it working, and you test last, starting from the agent's \"not checked\" list instead of trusting a green checkmark."
+  - "Six controls: a spec every test points to, tests that must fail first, a review of the suite itself, reports that list what was not checked, a video of every feature, and exploratory runs on the simulator."
+  - "You test last, starting from the agent's \"not checked\" list instead of trusting a green checkmark."
   - "If you lead a team: make \"not checked\" a required section of every PR description."
 ---
 
@@ -195,10 +195,8 @@ Each of those questions later became a rule, a skill or a step in the flow, so I
 # ⚠️ Where it hurts
 
 - **The simulator is not a phone.** System permission dialogs, StoreKit purchases, the share sheet, the lock screen, real update paths: these stay manual. The spec marks them `[R]` so they are not forgotten.
-- **"Was it me or the app?"** In one run, a toggle did not switch after two taps. The UI test for the same toggle passed, so the agent decided it was its own missed tap. Probably right, but it is a judgment call a human would also have to make.
 - **It tests what you point it at.** UI tests ran only in English until I asked for the second language.
 - **It can be confidently wrong.** Once it fixed a real but unrelated problem before it noticed the bug I reported was caused by the test environment, not the app. Every finding needs a "how do you know?".
-- **Usage limits.** I hit the limit of my plan twice in the middle of a session. There is no extra bill on a subscription, but there is a ceiling.
 
 # 🏢 From one person to a team
 

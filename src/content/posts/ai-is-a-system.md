@@ -23,7 +23,7 @@ Every team that gets real results from AI ends up with roughly the same parts:
 - **Guardrails.** The compiler, the formatter, the linter, Danger and hooks, the [layers that catch mistakes](/ai-guardrails-pyramid) before a human has to.
 - **Verification and testing.** The agent tests its own work first, [proves its tests can fail](/prove-ai-written-tests), and leaves [test artifacts behind](/invisible-qa-ai-sdlc) for QA.
 - **Code review.** An AI reviewer first, a human last, on small pull requests.
-- **Review mining.** A [weekly run](/mine-review-comments-with-ai) that finds the comments you keep repeating and pushes each one down into a rule.
+- **Review mining.** A [weekly run](/mine-review-comments-with-ai) that finds the comments that still keep coming back and pushes each one down into a rule.
 - **Background refactoring.** Agents that [clean the codebase 1% a day](/migrate-codebase-with-ai), one small PR at a time.
 
 None of these is new or hard on its own. The value is in the arrows between them.
@@ -68,7 +68,7 @@ None of these is new or hard on its own. The value is in the arrows between them
 
 This is the part a single tool cannot give you. A few of the arrows, concretely:
 
-- **Review feeds the rules.** A comment you leave three times becomes a lint rule or a skill change through review mining. Next month nobody leaves it, human or bot.
+- **Review feeds the rules.** Every review comment points at a layer that let the mistake through. Fix that layer, a lint rule or a skill, and review mining catches the ones that slip past anyway. Next month nobody leaves that comment, human or bot.
 - **Rules feed the agent.** A lint error is the most precise prompt an agent ever gets. With hooks, it reads it seconds after the edit and fixes it before anyone sees the code.
 - **Refactoring feeds everything.** A codebase with one string API instead of two forces the agent to guess less. Fewer wrong guesses mean fewer corrections, fewer review comments and better results from every skill.
 - **Guardrails protect the refactoring.** When the migrator finishes moving the codebase off an old API, a lint rule stops new code from bringing it back. Without the rule, the migration is a treadmill.

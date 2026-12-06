@@ -5,7 +5,7 @@ tags: ["AI", "development", "process"]
 description: "A missing API field used to mean a ticket and a two-week wait. With an agent, proposing the fix is faster than reporting it. Here is when that works."
 tldr:
   - "A small backend gap used to mean a ticket and two weeks of waiting. With an agent, proposing the fix in their repo is cheaper than reporting it, and the PR is the better bug report."
-  - "Small fixes that are easy to undo go straight in as a PR, bigger decisions as a draft marked as a proposal, sensitive code never. Ask first and wait for the owners to approve."
+  - "Small fixes that are easy to undo come as a ready PR, bigger decisions as a draft marked as a proposal, sensitive code never. Ask first and wait for the owners to approve."
   - "The same works with design and product: propose a default grounded in the design system or the data, instead of waiting for an answer."
   - "If you lead a team: agree with the teams around you that a small PR is welcome instead of a ticket."
 ---

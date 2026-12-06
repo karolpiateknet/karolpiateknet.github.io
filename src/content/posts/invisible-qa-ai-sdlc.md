@@ -212,20 +212,25 @@ This is where the artifacts pay off. Before a release, QA runs the regression sk
 
 ```
 Run regression for the release branch.
-1. Compare the release branch with main and list every merged PR.
-2. For each PR, read the "What to test" comment, the /verify comment,
-   and the regression cases it added or changed.
-3. Run every case with executor: agent on the iOS simulator. Create
-   a clean account for each one through the test-account endpoints.
-   Record pass or fail with a screenshot.
-4. Look for gaps: changed screens or flows with no regression case,
-   and cases whose steps no longer match the app. Propose updates.
-5. Review the diff for bugs the test plan would miss, with a focus on
-   UI state and navigation flows.
-6. For every failed case, find the PR that caused it, open a draft fix
-   PR against the release branch, and assign that PR's author.
-7. Report: passed, failed (with links to the fix PRs), needs a human,
-   gaps found.
+1. Compare the release branch with main and list
+   every merged PR.
+2. For each PR, read the "What to test" comment,
+   the /verify comment, and the regression cases
+   it added or changed.
+3. Run every case with executor: agent on the iOS
+   simulator. Create a clean account for each one
+   through the test-account endpoints. Record
+   pass or fail with a screenshot.
+4. Look for gaps: changed screens or flows with no
+   regression case, and cases whose steps no
+   longer match the app. Propose updates.
+5. Review the diff for bugs the test plan would
+   miss, with a focus on UI state and navigation.
+6. For every failed case, find the PR that caused
+   it, open a draft fix PR against the release
+   branch, and assign that PR's author.
+7. Report: passed, failed (with links to the fix
+   PRs), needs a human, gaps found.
 ```
 
 Four things happen in one run.
@@ -261,7 +266,7 @@ None of these is enough on its own. Together they cover each other's blind spots
 
 # 🤖 Next: UI tests that almost write themselves
 
-Here is the honest part: nobody writes the UI tests yet. But look at what is already in place for every flow:
+The next step is turning those regression cases into UI tests. Look at what is already in place for every flow:
 
 - **The scenario:** the regression case, with preconditions, steps, and expected result.
 - **The API to drive the screens:** the robots.
