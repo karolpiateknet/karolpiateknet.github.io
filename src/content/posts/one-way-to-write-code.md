@@ -102,6 +102,8 @@ A standard that lives in a document drifts the day after it is written. A standa
 
 **One set of skills per platform.** This is where one way of writing code pays off the most. When every repo on a platform has the same structure, one skill works in all of them. Your `create-pr` workflow, your architecture skill and your review rules belong to the platform, not to one repo. Nobody writes their own version, nobody maintains a copy, and every improvement reaches everyone without anyone doing anything.
 
+The design system is the clearest example. Every repo that builds UI needs a skill for it: which component to use when, which tokens exist, what never to build by hand. Left alone, each app team writes its own, and soon there are four design system skills that disagree about the same button. You want exactly one, owned next to the design system itself. When a component changes, one skill changes, and every app builds the new screen the right way.
+
 A fix to a skill reaches every repo at once, with no pull request in each repo. So does a fix found by [mining review comments](/mine-review-comments-with-ai): the rule you add after a comment in one repo stops the same comment in all of them. And since a skill is only a guardrail with an eval, [its evals](/skill-evals) are written once too, and test it for every repo.
 
 # 🗳️ Disagree with the standard, not around it
@@ -133,7 +135,7 @@ If every backend service looks the same, why stop at the backend? Engineers now 
 
 The last row is the interesting one. In the apps, `ArticleAPI` calls the endpoint. In the backend, it serves it. Usually that becomes `ArticleClient` on one side and `ArticleController` on the other, but it is the same contract seen from two ends, so it can have one name. Search for `ArticleAPI` and you find both sides of the endpoint, on every platform.
 
-An engineer moving from iOS to Android to backend would search for a name they already know and land in the right file. An agent asked to "implement the Android side of this iOS pull request" could map file to file instead of guessing. And one architecture skill could describe all three platforms in a single table.
+An engineer moving from iOS to Android to backend would search for a name they already know and land in the right file. An agent asked to "implement the Android side of this iOS pull request" could map file to file instead of guessing. And one architecture skill could describe all three platforms in a single table. The same goes for the design system: if a component has the same name on iOS and Android, one design system skill can cover both apps.
 
 The platforms will never be identical, and they should not pretend to be. But "close enough that a name you know finds the code" is a much lower bar, and I think it is worth trying.
 
