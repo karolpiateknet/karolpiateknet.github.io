@@ -92,7 +92,13 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: {
     format: 'directory',
+    // The stylesheet is about 8 KB compressed. Inlined, the first paint does
+    // not wait for a second request.
+    inlineStylesheets: 'always',
   },
+  // Fetch pages behind visible links in the background, so a tap opens them
+  // at once. Astro skips it on slow connections and with data saver on.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   // Ekspozycja is the Polish name of Unavoid; keep its App Store links working.
   redirects: {
     '/ekspozycja-tc-pl': '/unavoid-tc-pl/',

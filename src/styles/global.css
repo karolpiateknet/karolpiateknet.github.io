@@ -38,6 +38,26 @@
   src: url("/assets/fonts/archivo-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Polish letters only, cut from latin-ext with pyftsubset. Every page has the
+   "ą" in Piątek, and without this it downloads the whole 33 KB file. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/assets/fonts/archivo-polish.woff2") format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/assets/fonts/archivo-italic-polish.woff2") format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
+}
 
 :root {
   /* Stock and inks */
@@ -954,120 +974,6 @@ main:has(.slide) { padding-bottom: 0; }
     pointer-events: none;
   }
 }
-
-/* Entrances: one grammar for the whole deck. Every slide is set like a page
-   of the report, in the same four beats on the same clock:
-     beat 0  the heading is set up from its baseline (pixel art steps in here)
-     beat 1  the rule that frames the section is drawn left to right
-     beat 2  the supporting line and the section's action rise
-     beat 3  the content files in as a list, top to bottom
-   One distance, one duration, one curve. The masthead plays the same beats
-   once on load. Nothing is hidden without JS. */
-:root {
-  --in-dur: 0.7s;
-  --in-y: 12px;
-  --in-b1: 0.12s;
-  --in-b2: 0.24s;
-  --in-b3: 0.36s;
-  --in-stagger: 60ms;
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Masthead, on load. Movement only, never opacity or clip-path, so the
-     hero is complete even if the animation is paused or never runs. */
-  .slide--first .masthead__title { animation: rise var(--in-dur) var(--ease-out) backwards; }
-  .slide--first .masthead__lede,
-  .slide--first .masthead__actions { animation: rise var(--in-dur) var(--ease-out) var(--in-b2) backwards; }
-  .slide--first .figure { animation: rise var(--in-dur) var(--ease-out) backwards; animation-delay: calc(var(--in-b3) + var(--n, 0) * var(--in-stagger)); }
-  .slide--first .figure:nth-child(2) { --n: 1; }
-  .slide--first .figure:nth-child(3) { --n: 2; }
-
-  /* Every slide after it, as it arrives. */
-  .deck-ready .slide .section__head h2,
-  .deck-ready .slide .section__head p,
-  .deck-ready .slide .section__head .action,
-  .deck-ready .slide--levels .lt__tab,
-  .deck-ready .slide--levels .lt__panels,
-  .deck-ready .slide--earlier .archive__year,
-  .deck-ready .slide--last .invite__line,
-  .deck-ready .slide--last .action,
-  .deck-ready .slide--last .invite__sub {
-    transition:
-      clip-path var(--in-dur) var(--ease-out),
-      transform var(--in-dur) var(--ease-out),
-      opacity var(--in-dur) var(--ease-out);
-  }
-
-  /* Beat 0: headings are set up from their baseline. */
-  .deck-ready .slide:not(.is-in) .section__head h2,
-  .deck-ready .slide--last:not(.is-in) .invite__line { clip-path: inset(0 0 100% 0); transform: translateY(var(--in-y)); }
-  /* Pixel art steps in on the same beat, a pixel row at a time. */
-  .deck-ready .slide--last .invite__icon { transition: clip-path 0.48s steps(8, end); }
-  .deck-ready .slide--last:not(.is-in) .invite__icon { clip-path: inset(0 0 100% 0); }
-
-  /* Beat 1: the frame rule is drawn left to right. The resting rule is kept
-     as a border and only swapped for a drawn one once the script is in. */
-  .deck-ready .slide--earlier .section__head,
-  .deck-ready .slide--levels .lt[data-mode] .lt__body { position: relative; border-color: transparent; }
-  .deck-ready .slide--earlier .section__head::after,
-  .deck-ready .slide--levels .lt[data-mode] .lt__body::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--rule);
-    transform-origin: left;
-    transition: transform var(--in-dur) var(--ease-out);
-  }
-  .deck-ready .slide--earlier .section__head::after { bottom: -2px; }
-  .deck-ready .slide--levels .lt[data-mode] .lt__body::before { top: -2px; }
-  .deck-ready .slide--earlier.is-in .section__head::after,
-  .deck-ready .slide--levels.is-in .lt__body::before { transition-delay: var(--in-b1); }
-  .deck-ready .slide--earlier:not(.is-in) .section__head::after,
-  .deck-ready .slide--levels:not(.is-in) .lt__body::before { transform: scaleX(0); }
-
-  /* Beat 2: the supporting line and the section's action rise. */
-  .deck-ready .slide:not(.is-in) .section__head p,
-  .deck-ready .slide:not(.is-in) .section__head .action,
-  .deck-ready .slide--last:not(.is-in) .action,
-  .deck-ready .slide--last:not(.is-in) .invite__sub { opacity: 0; transform: translateY(var(--in-y)); }
-  .deck-ready .slide.is-in .section__head p,
-  .deck-ready .slide.is-in .section__head .action,
-  .deck-ready .slide--last.is-in .action,
-  .deck-ready .slide--last.is-in .invite__sub { transition-delay: var(--in-b2); }
-
-  /* Beat 3: content files in as a list. Fade and lift, never clip-path:
-     clip-path also clips the click area, so links stay dead until it ends. */
-  .deck-ready .slide--levels:not(.is-in) .lt__tab,
-  .deck-ready .slide--levels:not(.is-in) .lt__panels,
-  .deck-ready .slide--earlier:not(.is-in) .archive__year { opacity: 0; transform: translateY(var(--in-y)); }
-  .deck-ready .slide--levels.is-in .lt__tab,
-  .deck-ready .slide--earlier.is-in .archive__year { transition-delay: min(calc(var(--in-b3) + var(--n, 0) * var(--in-stagger)), 0.7s); }
-  .deck-ready .slide--levels.is-in .lt__panels { transition-delay: var(--in-b3); }
-  .lt__tab:nth-child(2) { --n: 1; }
-  .lt__tab:nth-child(3) { --n: 2; }
-  .lt__tab:nth-child(4) { --n: 3; }
-  .archive__year { --n: var(--y, 0); }
-  /* A year's figure is typed on in pixel steps as its row lands. */
-  .deck-ready .slide--earlier .archive__label { transition: clip-path 0.32s steps(4, end); }
-  .deck-ready .slide--earlier.is-in .archive__label { transition-delay: calc(var(--in-b3) + var(--n, 0) * var(--in-stagger)); }
-  .deck-ready .slide--earlier:not(.is-in) .archive__label { clip-path: inset(0 100% 0 0); }
-
-}
-
-/* Reduced motion: no movement, the same short fade on every slide. */
-@media (prefers-reduced-motion: reduce) {
-  .deck-ready .slide .section__head,
-  .deck-ready .slide--levels .lt__body,
-  .deck-ready .slide--earlier .archive,
-  .deck-ready .slide--last .invite { transition: opacity 0.2s linear; }
-  .deck-ready .slide:not(.is-in) .section__head,
-  .deck-ready .slide--levels:not(.is-in) .lt__body,
-  .deck-ready .slide--earlier:not(.is-in) .archive,
-  .deck-ready .slide--last:not(.is-in) .invite { opacity: 0; }
-}
-
-@keyframes rise { from { transform: translateY(var(--in-y)); } }
 
 /* ---------- 8-bit layer: pixel icons and cursors ---------- */
 /* Icons sit on a 16-pixel grid and are only ever drawn at whole multiples
