@@ -151,6 +151,7 @@ h1, h2, h3, h4 {
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
+  overflow-wrap: break-word;
   margin: var(--space-6) 0 var(--space-3);
 }
 h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.03em; font-stretch: 112%; margin-top: var(--space-5); }
@@ -205,6 +206,7 @@ code {
   font-size: 0.88em;
   background: var(--paper-sunk);
   padding: 0.12em 0.35em;
+  overflow-wrap: break-word; /* long keys and hashes must not widen the page */
 }
 pre {
   padding: var(--space-3);
@@ -224,6 +226,26 @@ table {
 }
 th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule-soft); }
 th { font-weight: 700; border-bottom: 2px solid var(--rule); }
+
+/* Tables on phones: each row becomes a block with its first cell as the
+   heading and "column name, value" lines below, so nothing scrolls sideways.
+   data-label comes from rehypeStackableTables in astro.config.mjs. */
+@media (max-width: 640px) {
+  table, tbody, tr, td { display: block; }
+  table { border-top: 2px solid var(--rule); }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--rule-soft); }
+  td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  td:first-child:not([data-label]) { font-weight: 700; }
+  td:empty, td:has(> span:empty) { display: none; }
+  td[data-label] {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; color: var(--ink-soft); overflow-wrap: normal; }
+}
 
 /* ---------- Header ---------- */
 .site-header { border-bottom: 2px solid var(--rule); }

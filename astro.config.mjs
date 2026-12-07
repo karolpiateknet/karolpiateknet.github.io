@@ -45,6 +45,35 @@ function rehypeTrailingSlash() {
   return walk;
 }
 
+// On phones a table row becomes a stacked block (see "Tables on phones" in
+// global.css). Each cell carries its column name for that layout, and the
+// roles keep it a table for screen readers once CSS changes its display.
+function rehypeStackableTables() {
+  const text = (n) => (n.type === 'text' ? n.value : (n.children ?? []).map(text).join(''));
+  const find = (n, tags) =>
+    (n.children ?? []).flatMap((c) => (tags.includes(c.tagName) ? [c] : find(c, tags)));
+  const walk = (node) => {
+    if (node.tagName !== 'table') return (node.children ?? []).forEach(walk);
+    const labels = find(node, ['th']).map((th) => text(th).trim());
+    node.properties.role = 'table';
+    find(node, ['thead', 'tbody']).forEach((g) => { g.properties.role = 'rowgroup'; });
+    find(node, ['tr']).forEach((tr) => {
+      tr.properties.role = 'row';
+      find(tr, ['th', 'td']).forEach((cell, i) => {
+        cell.properties.role = cell.tagName === 'th' ? 'columnheader' : 'cell';
+        if (cell.tagName !== 'td') return;
+        // The first cell is the row's heading, unless it has no words (a
+        // checkmark, an image): then it needs its column name too.
+        const isHeading = i === 0 && /\p{L}/u.test(text(cell));
+        if (!isHeading && labels[i]) cell.properties.dataLabel = labels[i];
+        // One wrapper, so the label and the value are two grid columns.
+        cell.children = [{ type: 'element', tagName: 'span', properties: {}, children: cell.children }];
+      });
+    });
+  };
+  return walk;
+}
+
 // Sitemap: only pages worth ranking. Posts that redirect to another site
 // and the app legal pages (kept for the App Store) stay out.
 const redirectSlugs = new Set(
@@ -71,7 +100,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: sitemapFilter })],
   markdown: {
     remarkPlugins: [remarkGemoji],
-    rehypePlugins: [rehypeDemoteHeadings, rehypeTrailingSlash],
+    rehypePlugins: [rehypeDemoteHeadings, rehypeTrailingSlash, rehypeStackableTables],
     shikiConfig: {
       themes: {
         light: 'github-light',
