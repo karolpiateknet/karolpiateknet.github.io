@@ -33,10 +33,6 @@ export const seriesLevels: SeriesLevel[] = [
     startIf: 'Your engineers already use agents, but each in their own way, and the results are uneven.',
     steps: [
       {
-        title: 'Set up an agent for iOS: tool, Xcode, simulator and MCP',
-        blurb: 'What matters for iOS is an agent that can build, read errors and drive the simulator.',
-      },
-      {
         title: 'Plan before you build',
         blurb: 'A plan is cheap to review. A 600-line diff is not.',
       },
@@ -143,10 +139,6 @@ export const seriesLevels: SeriesLevel[] = [
         title: 'There is no I in the company anymore: one way to write code',
         slug: 'one-way-to-write-code',
         blurb: 'Agents work in every repo, so personal code taste costs everyone. One company way to write code, platform by platform.',
-      },
-      {
-        title: 'Senior engineer, not senior iOS engineer',
-        blurb: 'Specialist on one platform, contributing to all of them, made easy by the same architecture and test patterns everywhere.',
       },
       {
         title: 'Skills are code',
