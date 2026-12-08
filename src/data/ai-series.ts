@@ -33,10 +33,6 @@ export const seriesLevels: SeriesLevel[] = [
     startIf: 'Your engineers already use agents, but each in their own way, and the results are uneven.',
     steps: [
       {
-        title: 'Plan before you build',
-        blurb: 'A plan is cheap to review. A 600-line diff is not.',
-      },
-      {
         title: 'Green is not proof: make the agent prove its own tests',
         slug: 'prove-ai-written-tests',
         blurb: 'Tests that must fail first, reports that say what was not checked, and a video of every feature.',
@@ -46,16 +42,8 @@ export const seriesLevels: SeriesLevel[] = [
         blurb: 'A vague ticket used to cost a question. Now it costs a confidently wrong pull request.',
       },
       {
-        title: 'Context is a budget',
-        blurb: 'A short CLAUDE.md, skills loaded on demand, and what it does to cost and quality.',
-      },
-      {
         title: 'Shared instructions: one CLAUDE.md for the whole team',
         blurb: 'Instructions as team code in the repo, so every agent starts from the same map.',
-      },
-      {
-        title: 'One skills folder, every tool',
-        blurb: 'One folder of skills, symlinked into Claude Code, Codex and Cursor.',
       },
       {
         title: 'Many things at once: parallel agents and overnight runs',
@@ -115,10 +103,6 @@ export const seriesLevels: SeriesLevel[] = [
         title: 'From crash to pull request',
         blurb: 'A crash alert turns into a draft PR with a failing test and a fix, for a human to check.',
       },
-      {
-        title: 'Who fixes a red UI test?',
-        blurb: 'Agent triage for failing UI tests: app bug, backend change or flaky.',
-      },
     ],
   },
   {
@@ -139,10 +123,6 @@ export const seriesLevels: SeriesLevel[] = [
         title: 'There is no I in the company anymore: one way to write code',
         slug: 'one-way-to-write-code',
         blurb: 'Agents work in every repo, so personal code taste costs everyone. One company way to write code, platform by platform.',
-      },
-      {
-        title: 'Skills are code',
-        blurb: 'Review them, version them, test them with evals.',
       },
       {
         title: 'Measuring AI in a team without lying to yourself',
