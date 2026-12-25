@@ -1,0 +1,88 @@
+---
+// Our own reading counter: how long a post is read and where readers stop.
+// No cookies, nothing stored for readers and no visitor id, so no consent banner.
+// To turn it on, paste the Worker address plus /read (see stats/README.md).
+// The address is public (it ships in the page source). Empty = counter off.
+const liveUrl = 'https://swiftyfriday-reads.swiftyfriday.workers.dev/read';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+// Off in `npm run dev`, unless this variable points to a local test.
+const url = import.meta.env.PUBLIC_COUNTER_URL ?? (import.meta.env.PROD ? liveUrl : '');
+---
+{url && <div hidden data-counter={url} data-slug={slug}></div>}
+{url && (
+  <script>
+    // Each page view sends one report, again and again while the reader goes on.
+    // The Worker keeps the highest values, so a lost or repeated one does no harm.
+    const { counter, slug } = document.querySelector<HTMLElement>('[data-counter]')!.dataset;
+    const post = document.querySelector<HTMLElement>('.post-content')!;
+    const heads = [...post.querySelectorAll('h2')];
+    const id = crypto.randomUUID(); // gone when the page closes
+    const source = document.referrer && new URL(document.referrer).hostname;
+    const idle = 90_000; // about one screen of text without a scroll, touch or key
+
+    let seconds = 0;
+    let depth = 0; // percent of the post
+    let section = -1; // last heading reached, -1 = still in the intro
+    let askedAi = false;
+    let linkedin = false;
+    let lastMove = Date.now();
+    let sent = '';
+
+    const measure = () => {
+      const { top, height } = post.getBoundingClientRect();
+      depth = Math.max(depth, Math.min(100, Math.round(((innerHeight - top) / height) * 100)));
+      // Same line as "On this page": the top third of the window.
+      heads.forEach((h, i) => {
+        if (i > section && h.getBoundingClientRect().top <= innerHeight * 0.33) section = i;
+      });
+    };
+
+    const send = () => {
+      if (!seconds) return; // opened in the background and never looked at
+      const heading = heads[section]?.textContent?.replace(/^[^\p{L}\p{N}]+/u, '').trim() ?? '';
+      const report = JSON.stringify({ id, slug, seconds, depth, section: heading, askedAi, linkedin, source });
+      if (report !== sent && navigator.sendBeacon(counter!, report)) sent = report;
+    };
+
+    const leave = () => { measure(); send(); };
+
+    // The author's own visits: open a post once with #skip-me in each browser.
+    const isAuthor = () => {
+      try {
+        if (location.hash === '#skip-me') localStorage.setItem('skip-me', '1');
+        return localStorage.getItem('skip-me') === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    if (!isAuthor()) {
+      setInterval(() => {
+        if (document.visibilityState !== 'visible' || Date.now() - lastMove > idle) return;
+        seconds += 1;
+        measure();
+        // Do not wait for the end: an app can close its browser without telling the page.
+        if (seconds % 15 === 0) send();
+      }, 1000);
+
+      for (const move of ['scroll', 'pointermove', 'pointerdown', 'keydown']) {
+        window.addEventListener(move, () => { lastMove = Date.now(); }, { passive: true });
+      }
+      document.addEventListener('click', (event) => {
+        const target = event.target as Element;
+        if (target.closest('.ask-ai__btn')) askedAi = true;
+        if (target.closest('a[href*="linkedin.com"]')) linkedin = true;
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') leave();
+        else lastMove = Date.now(); // opened in the background or back from another tab
+      });
+      window.addEventListener('pagehide', leave);
+    }
+  </script>
+)}

@@ -7,6 +7,7 @@ import { allSteps, seriesPath, seriesTitle } from '../data/ai-series';
 import SeriesCells from '../components/SeriesCells.astro';
 import Invite from '../components/Invite.astro';
 import AskAI from '../components/AskAI.astro';
+import ReadingCounter from '../components/ReadingCounter.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -145,6 +146,7 @@ const inline = (text: string) =>
       </aside>
     )}
   </article>
+  {!post.data.redirectTo && <ReadingCounter slug={post.id} />}
   {hasRail && (
     <script>
       // Mark the section being read: the last heading that has scrolled

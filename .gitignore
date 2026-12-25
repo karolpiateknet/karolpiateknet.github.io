@@ -22,3 +22,16 @@ pnpm-debug.log*
 # editor
 .vscode/
 .idea/
+
+# Claude Code local setup: skills, agents, worktrees, launch config
+.claude/
+
+# Private notes, drafts and plans (never public)
+/private/
+
+# Impeccable product context (local only)
+PRODUCT.md
+
+# Impeccable design system and working files (local only)
+DESIGN.md
+.impeccable/

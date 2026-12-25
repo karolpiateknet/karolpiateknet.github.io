@@ -1,0 +1,12 @@
+{
+  "name": "swiftyfriday-reads",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Request logs can hold IP addresses, and they are on by default. Keep them off.
+  "observability": { "enabled": false },
+  "vars": { "SITE": "https://swiftyfriday.com" },
+  "d1_databases": [
+    // The id comes from `npx wrangler@4.177.0 d1 create swiftyfriday-reads`. It is not a secret.
+    { "binding": "DB", "database_name": "swiftyfriday-reads", "database_id": "fb787a89-726e-4f58-8bf3-298658932fa6" }
+  ]
+}
